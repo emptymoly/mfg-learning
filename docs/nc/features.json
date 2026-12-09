@@ -1,0 +1,142 @@
+{
+  "project": "mfg-learning",
+  "version": "0.1.0",
+  "updatedAt": "2026-12-09",
+  "features": [
+    {
+      "id": "DOC-01",
+      "area": "CORE",
+      "title": "Step 0 기준 문서 5종 및 Stitch 디자인 프롬프트 고정",
+      "priority": "P0",
+      "dependsOn": [],
+      "acceptance": "docs/nc/ 5종 규격(requirements, architecture, DESIGN, vendor-policy, features.json) 및 design/(design-prompt.md, stitch/*) 분리 배치 완료",
+      "status": "done"
+    },
+    {
+      "id": "CORE-01",
+      "area": "CORE",
+      "title": "장비 프로파일 JSON 2종(SKT160LC · F400) 및 스키마 검증기",
+      "priority": "P0",
+      "dependsOn": ["DOC-01"],
+      "acceptance": "SKT160LC(X165/Z530), F400(X762/Y410/Z510) 로드 및 스키마 검증 통과",
+      "status": "done"
+    },
+    {
+      "id": "CORE-02",
+      "area": "CORE",
+      "title": "FANUC 0i-TF / 0i-MF 파서, 모달 머신, 고정사이클 전개기",
+      "priority": "P0",
+      "dependsOn": ["CORE-01"],
+      "acceptance": "G00~03, G40~43/49, G50/G54, G70/G71/G76, G81/G83/G84+M29, G96/G97 CL 세그먼트 정상 전개",
+      "status": "done"
+    },
+    {
+      "id": "CORE-03",
+      "area": "CORE",
+      "title": "기구학 변환 및 전 구간 소프트 리미트(Overtravel) 검출기",
+      "priority": "P0",
+      "dependsOn": ["CORE-02"],
+      "acceptance": "선반·MCT 오버트래블 100% 탐지, 블록 번호·축·초과량(mm) 일치",
+      "status": "done"
+    },
+    {
+      "id": "CORE-04",
+      "area": "CORE",
+      "title": "강체 스웹트 연속 충돌 및 위험요소 10종(HAZ-01~10) 판정기",
+      "priority": "P0",
+      "dependsOn": ["CORE-03"],
+      "acceptance": "의도적 충돌 10종(하이트프리세터 미제거·보정 누락·G00 침투·척/바이스 충돌 등) 100% 검출",
+      "status": "done"
+    },
+    {
+      "id": "CORE-05",
+      "area": "CORE",
+      "title": "렌더 분리 0.001mm 측정 커널(선반 2D 단면 / MCT 2.5D) 및 사이클타임·부하",
+      "priority": "P0",
+      "dependsOn": ["CORE-02"],
+      "acceptance": "이론치 대비 외경·길이·R값·홈·포켓·윤곽·홀 깊이 오차 <= 0.001mm",
+      "status": "done"
+    },
+    {
+      "id": "UI-01",
+      "area": "UI",
+      "title": "통합 도킹 워크벤치 셸 (44px 헤더, 38px 슬림바, 26px 상태바)",
+      "priority": "P0",
+      "dependsOn": ["CORE-01"],
+      "acceptance": "1280x720 및 1920x1080 무겹침, 콘솔 에러 0건, 장비 프로파일 전환 시 UI 자동 전환",
+      "status": "done"
+    },
+    {
+      "id": "UI-02",
+      "area": "UI",
+      "title": "Operate 프리셋 (FANUC 콘솔·MPG 핸들·대형 DRO·레이어 토글)",
+      "priority": "P0",
+      "dependsOn": ["UI-01"],
+      "acceptance": "REF/JOG/HANDLE/MDI/AUTO/EDIT 모드, POS/PROG/OFS/ALARM CRT, x1/x10/x100 MPG 정상 동작",
+      "status": "done"
+    },
+    {
+      "id": "UI-03",
+      "area": "UI",
+      "title": "Verify 프리셋 (CIMCO급 NC 에디터·타임라인 스크러버·충돌 블랙박스)",
+      "priority": "P0",
+      "dependsOn": ["UI-01", "CORE-04"],
+      "acceptance": "에디터 240~560px 리사이즈, 거터 마커, 3D <-> N코드 양방향 클릭 연동",
+      "status": "done"
+    },
+    {
+      "id": "UI-04",
+      "area": "UI",
+      "title": "클릭 즉시 수정 경량 모달 (소재·공구·원점/보정·캘리퍼스)",
+      "priority": "P1",
+      "dependsOn": ["UI-01"],
+      "acceptance": "Enter 확정/Esc 닫기, 임의 소재 치수 입력 및 프리셋 1클릭 로드",
+      "status": "done"
+    },
+    {
+      "id": "LATHE-01",
+      "area": "LATHE",
+      "title": "CNC 선반 실기 셋업 시퀀스 (원점복귀 X->Z, MPG 0.5mm 시삭, T01/03/05/07 보정)",
+      "priority": "P0",
+      "dependsOn": ["CORE-04", "CORE-05", "UI-02"],
+      "acceptance": "U/W ORIGIN, 2단계 터치, T07 나사 정렬, 보정 누락 충돌 차단, 0.001mm 측정 통과",
+      "status": "done"
+    },
+    {
+      "id": "LATHE-02",
+      "area": "LATHE",
+      "title": "CNC 선반 Three.js 3D 기구학(window.machine) 및 회전단면 절삭 시각화",
+      "priority": "P0",
+      "dependsOn": ["LATHE-01"],
+      "acceptance": "외관/투명/가공부 동기화, 척·조·소재 0.00mm 밀착, Z-파이팅 없음",
+      "status": "done"
+    },
+    {
+      "id": "MCT-01",
+      "area": "MCT",
+      "title": "3축 MCT 실기 셋업 시퀀스 (T05 아큐센터, 하이트프리세터 Z50/-50, T01~T04 H/D)",
+      "priority": "P0",
+      "dependsOn": ["CORE-04", "CORE-05", "UI-02"],
+      "acceptance": "G54 X-5/Y-5/Z50 측정, -50 +입력, 10mm 게이지 블록, 하이트프리세터 미제거 충돌 차단",
+      "status": "done"
+    },
+    {
+      "id": "MCT-02",
+      "area": "MCT",
+      "title": "3축 MCT Three.js 3D 기구학(window.machine) 및 2.5D 절삭 시각화",
+      "priority": "P0",
+      "dependsOn": ["MCT-01"],
+      "acceptance": "외관/투명/가공부 동기화, 바이스·평행대·소재·BT40 0.00mm 밀착",
+      "status": "done"
+    },
+    {
+      "id": "TEST-01",
+      "area": "TEST",
+      "title": "자동 회귀 테스트 5종, 단일 HTML 빌드 및 검증 리포트/워크스루",
+      "priority": "P0",
+      "dependsOn": ["LATHE-02", "MCT-02", "UI-03"],
+      "acceptance": "tests/nc/*.test.js 전체 통과, dist/index.html 오프라인 실행 확인, test-report.md/walkthrough.md 완료",
+      "status": "done"
+    }
+  ]
+}

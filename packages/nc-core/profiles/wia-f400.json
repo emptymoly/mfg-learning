@@ -1,0 +1,66 @@
+{
+  "id": "wia-f400",
+  "name": "현대위아 F400",
+  "type": "mct",
+  "controller": "FANUC 0i-MF Plus",
+  "axes": ["X", "Y", "Z"],
+  "diameterMode": false,
+  "stroke_min_max": {
+    "X": [-762, 0],
+    "Y": [-410, 0],
+    "Z": [-510, 0]
+  },
+  "machine_zero": { "X": 0, "Y": 0, "Z": 0 },
+  "ref_point": { "X": 0, "Y": 0, "Z": 0 },
+  "homingOrder": ["Z", "X", "Y"],
+  "rapid_rate": { "X": 36000, "Y": 36000, "Z": 30000 },
+  "g00_interpolation": "non_linear",
+  "max_rpm": 12000,
+  "spindlePowerKw": 15.0,
+  "spindleNoseToTableMm": [120, 630],
+  "table": {
+    "widthMm": 900,
+    "depthMm": 410,
+    "heightMm": 90,
+    "tSlots": 3
+  },
+  "vise": {
+    "jawWidthMm": 150,
+    "jawHeightMm": 42,
+    "parallelHeightMm": 30,
+    "defaultProtrusionMm": 8
+  },
+  "atc": {
+    "taper": "BT40",
+    "capacity": 24,
+    "changeTimeSec": 3.6,
+    "holderDiameterMm": 63,
+    "holderLengthMm": 85
+  },
+  "heightPresetter": {
+    "heightMm": 50.0,
+    "diameterMm": 50.0,
+    "resolutionMm": 0.01
+  },
+  "default_stock": {
+    "shape": "box",
+    "x": 50,
+    "y": 50,
+    "z": 25,
+    "viseProtrusion": 8,
+    "parallelHeight": 30,
+    "material": "AL6061"
+  },
+  "stock_presets": [
+    { "id": "mct-mvp", "label": "50×50×25 (기본/DNC)", "x": 50, "y": 50, "z": 25, "viseProtrusion": 8, "parallelHeight": 30 },
+    { "id": "mct-exam", "label": "70×70×25 (수기시험)", "x": 70, "y": 70, "z": 25, "viseProtrusion": 8, "parallelHeight": 30 }
+  ],
+  "default_tools": {
+    "1": { "name": "엔드밀 Ø10 (기준공구)", "type": "endmill", "diameterMm": 10, "fluteLengthMm": 30, "lengthMm": 75 },
+    "2": { "name": "센터드릴 Ø3", "type": "center_drill", "diameterMm": 3, "fluteLengthMm": 10, "lengthMm": 62 },
+    "3": { "name": "드릴 Ø6.8", "type": "drill", "diameterMm": 6.8, "fluteLengthMm": 45, "lengthMm": 85 },
+    "4": { "name": "탭 M8×1.25", "type": "tap", "diameterMm": 8, "fluteLengthMm": 25, "lengthMm": 78 },
+    "5": { "name": "아큐센터 Ø10", "type": "accucenter", "diameterMm": 10, "fluteLengthMm": 20, "lengthMm": 80 }
+  },
+  "moving_groups": ["tableX", "tableY", "headZ", "spindle", "magazine", "atcArm", "vise", "door"]
+}

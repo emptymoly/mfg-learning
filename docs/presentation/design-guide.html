@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mfg-learning · Design Guide &amp; Stitch Prompt Canvas</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --paper: #ffffff;
+      --border: #cbd5e1;
+      --grid: #e2e8f0;
+      --ink: #0f172a;
+      --sub: #1e3a5f;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --safe: #059669;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --lcd: #dbe7d8;
+      --mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+      --sans: 'Pretendard', 'Segoe UI', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+      padding: 20px 28px 40px;
+    }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .topbar {
+      max-width: 1260px;
+      margin: 0 auto 18px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .canvas-board {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .frame {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .frame.full { grid-column: 1 / -1; }
+    .frame-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--grid);
+      padding-bottom: 8px;
+    }
+    .frame-head h2 { font-size: 14.5px; font-weight: 700; color: var(--sub); }
+    .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .swatch {
+      border: 1px solid var(--grid);
+      padding: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+    .swatch-box { height: 30px; border: 1px solid rgba(15,23,42,0.12); margin-bottom: 6px; }
+    .wire-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .wire {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      padding: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .w-bar { background: #fff; border: 1px solid var(--grid); padding: 4px 8px; display: flex; justify-content: space-between; }
+    .w-body { display: grid; gap: 4px; height: 150px; }
+    .w-box { background: #fff; border: 1px solid var(--grid); padding: 6px; display: flex; flex-direction: column; justify-content: space-between; }
+    .w-box.vp { background: #edf2f7; border-color: #94a3b8; }
+    .w-box.lcd { background: var(--lcd); border-color: #9fb59b; }
+    .w-box.err { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+
+    .prompt-block {
+      border: 1px solid var(--grid);
+      background: #f8fafc;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .prompt-head { display: flex; justify-content: space-between; align-items: center; }
+    pre {
+      white-space: pre-wrap;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #1e293b;
+      max-height: 210px;
+      overflow-y: auto;
+      background: #fff;
+      border: 1px solid var(--grid);
+      padding: 10px;
+    }
+    button {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    button:hover { background: #eff6ff; border-color: var(--primary); color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <strong class="mono" style="font-size:15px;">mfg-learning · DESIGN GUIDE CANVAS</strong>
+      <span class="mono" style="margin-left:10px; font-size:11.5px; color:var(--muted);">LIGHT ENGINEERING INSTRUMENT · STITCH PROMPT BOARD</span>
+    </div>
+    <span class="mono" style="font-size:11.5px; color:var(--sub);">SOURCE: docs/nc/DESIGN.md · docs/nc/design/design-prompt.md</span>
+  </div>
+
+  <div class="canvas-board">
+    <!-- 1. Color Tokens -->
+    <section class="frame full">
+      <div class="frame-head">
+        <h2>01. Design Tokens (Light Engineering — No Dark Neon / No Glassmorphism)</h2>
+        <span class="mono" style="font-size:11px; color:var(--muted);">styles/tokens.css</span>
+      </div>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch-box" style="background:#f8fafc"></div><strong>--surface</strong><br/>#F8FAFC</div>
+        <div class="swatch"><div class="swatch-box" style="background:#ffffff"></div><strong>--elevated</strong><br/>#FFFFFF</div>
+        <div class="swatch"><div class="swatch-box" style="background:#e2e8f0"></div><strong>--outline</strong><br/>#E2E8F0</div>
+        <div class="swatch"><div class="swatch-box" style="background:#0f172a"></div><strong>--ink</strong><br/>#0F172A</div>
+        <div class="swatch"><div class="swatch-box" style="background:#1e3a5f"></div><strong>--secondary</strong><br/>#1E3A5F</div>
+        <div class="swatch"><div class="swatch-box" style="background:#2563eb"></div><strong>--primary</strong><br/>#2563EB</div>
+        <div class="swatch"><div class="swatch-box" style="background:#059669"></div><strong>--safe</strong><br/>#059669</div>
+        <div class="swatch"><div class="swatch-box" style="background:#d97706"></div><strong>--warning</strong><br/>#D97706</div>
+        <div class="swatch"><div class="swatch-box" style="background:#dc2626"></div><strong>--danger</strong><br/>#DC2626</div>
+        <div class="swatch"><div class="swatch-box" style="background:#dbe7d8"></div><strong>--lcd-crt</strong><br/>#DBE7D8</div>
+      </div>
+    </section>
+
+    <!-- 2. Layout Wireframes -->
+    <section class="frame full">
+      <div class="frame-head">
+        <h2>02. Global Shell &amp; 2-Preset Docking Blueprint (1280×720 / 1920×1080)</h2>
+        <span class="mono" style="font-size:11px; color:var(--muted);">44px HEADER · 38px SLIM BAR · 26px STATUS</span>
+      </div>
+      <div class="wire-grid">
+        <div class="wire">
+          <div class="w-bar"><strong>TOPBAR (56px) · NC 실습실</strong><span>SKT160LC | F400 · 진도바 · 자동시연</span></div>
+          <div class="w-body" style="grid-template-columns: 0.75fr 1.6fr 1.15fr;">
+            <div class="w-box">
+              <strong>좌측 커리큘럼 레일 (236px)</strong>
+              <span>단원 목록 · 진행 바 · [위험] 배지</span>
+            </div>
+            <div class="w-box vp">
+              <div style="display:flex; justify-content:space-between;"><span>[장착공구·RPM]</span><span>[가공부|측면|전체]</span></div>
+              <div style="text-align:center; font-weight:700;">Three.js 3D Stage + DRO + 개념카드</div>
+              <div style="background:#fff; border:1px solid #cbd5e1; padding:3px 6px; text-align:center;">코치 카드 (현재 단계 · 힌트 · 확인 문제)</div>
+            </div>
+            <div class="w-box lcd">
+              <strong>우측 FANUC 조작반 (452px)</strong>
+              <span>LCD(POS/PROG/OFS/ALM) + 키패드</span>
+              <span>MPG 다이얼 + 모드/축/배율 + CYCLE + E-STOP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="wire">
+          <div class="w-bar"><strong>EDUCATIONAL FLOW (개념 → 실습 → 퀴즈)</strong><span>packages/nc-ui/lessons.js</span></div>
+          <div class="w-body" style="grid-template-columns: 1fr; grid-template-rows: 1fr 1fr 1fr;">
+            <div class="w-box"><strong>1. 개념 카드 (.theory-card)</strong><span>왜 이 순서가 필요한지 · 위험요소 설명 후 [실습 시작]</span></div>
+            <div class="w-box vp"><strong>2. 직접 조작 + 자동 시연 (machine.js · panel.js)</strong><span>가이드 버튼 강조 · 실시간 3D 절삭 · 접촉/충돌 알람</span></div>
+            <div class="w-box err"><strong>3. 확인 문제 &amp; 위험 체험 (.quiz-opts · .alarm-banner)</strong><span>보정 누락·프리세터 미제거·오버트래블 즉시 차단 검증</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Stitch Prompts -->
+    <section class="frame">
+      <div class="frame-head">
+        <h2>03. Stitch Prompt A — Operate Mode</h2>
+        <button type="button" onclick="copyPrompt('pA', this)">COPY</button>
+      </div>
+      <div class="prompt-block">
+        <pre id="pA">Design a desktop web application UI (1440x900) for an industrial CNC Lathe &amp; 3-Axis MCT Machining Simulator in "Operate &amp; Setup" mode, styled as a precision light-mode engineering instrument.
+Palette: #F8FAFC chrome, #FFFFFF panels, 1px #E2E8F0 hairlines, #0F172A primary ink, #1E3A5F labels, #2563EB active blue, #059669 safe green, #DC2626 danger/E-STOP, #DBE7D8 pale sage FANUC LCD. Monospace tabular-nums for all coordinates &amp; G-code.
+Shell: 44px 3-part header (SKT160LC | F400 + Operate | Verify + Door/S), 38px slim action bar (소재, 공구, 원점·보정, 측정, 리셋, E-STOP), 26px status bar.
+Workspace: 75% Three.js 3D viewport (top-left 외관|투명|가공부, top-right ViewCube+PiP, bottom-center large DRO) + 340px right-docked FANUC Console (CRT + MODE + MPG + setup checklist).
+No dark mode, no neon glow, no 68px CAD ribbon, no AI chat sidebar.</pre>
+      </div>
+    </section>
+
+    <section class="frame">
+      <div class="frame-head">
+        <h2>04. Stitch Prompt B &amp; C — Verify Mode &amp; Modals</h2>
+        <button type="button" onclick="copyPrompt('pB', this)">COPY</button>
+      </div>
+      <div class="prompt-block">
+        <pre id="pB">Design the "Code &amp; Verify" mode (1440x900) keeping the exact 44px header, 38px slim action bar, and 26px status bar.
+Layout: Left 360px resizable CIMCO-grade NC editor (G blue #2563EB, M teal #0F766E, XYZ #0F172A, F/S/T #B45309, red "!" collision gutter) + Center Three.js 3D cut/collision viewport + Bottom 170px Verification Dock (0-100% timeline scrubber with red collision ticks + Collision Blackbox table [Block | HAZ-ID | Pair | Penetration mm | Cause] linked bidirectionally to editor and 3D).
+Modals (420px, Enter confirm, Esc close): Stock Setup (Ø50x100, 50x50x25, 70x70x25, AL6061/SM45C/SUS304, L/D indicator) and Tool/Offset Table (T01-T07 geom/wear/H/D).</pre>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function copyPrompt(id, btn) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard?.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'COPIED';
+        setTimeout(() => { btn.textContent = orig; }, 1200);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "mfg-learning",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CNC Lathe & 3-Axis MCT Offline Interactive Machining & Safety Simulator",
+  "scripts": {
+    "test": "node --test tests/nc/*.test.js",
+    "build": "node scripts/build-singlefile.mjs",
+    "check": "node -e \"console.log('Run node --check on packages/ and tests/')\""
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

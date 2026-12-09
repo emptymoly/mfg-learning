@@ -1,0 +1,691 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NC 실습실 — 코드·검증 (Verify Mode)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-elevated': '#FFFFFF',
+        'on-surface-elevated': '#0F172A',
+        'surface-muted': '#F1F5F9',
+        'on-surface-muted': '#334155',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#EFF6FF',
+        'on-primary-tint': '#1E40AF',
+        'secondary': '#1E3A5F',
+        'on-secondary': '#FFFFFF',
+        'safe': '#059669',
+        'on-safe': '#1C1C1C',
+        'safe-tint': '#ECFDF5',
+        'on-safe-tint': '#065F46',
+        'warning': '#D97706',
+        'on-warning': '#0F172A',
+        'warning-tint': '#FEF3C7',
+        'on-warning-tint': '#78350F',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-tint': '#FEF2F2',
+        'on-danger-tint': '#991B1B',
+        'lcd-surface': '#DBE7D8',
+        'on-lcd-surface': '#0F172A',
+        'lcd-border': '#9FB59B',
+        'lcd-highlight': '#1E3A5F',
+        'on-lcd-highlight': '#DBE7D8',
+        'code-m': '#0F766E',
+        'code-param': '#B45309',
+        'code-comment': '#64748B',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-xl': ['24px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '15px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tactile-press': '80ms',
+        'panel-switch': '120ms',
+      },
+      transitionDelay: {
+        'tactile-press': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'tactile-press': 'ease-out',
+        'panel-switch': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;family=Radio+Canada+Big:wght@400;500;600&amp;family=Source+Code+Pro:wght@500;600;700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    body {
+      font-family: "Radio Canada Big", "Noto Sans KR", sans-serif;
+    }
+    .font-headline, .font-title, .font-display {
+      font-family: "Wix Madefor Display", "Noto Sans KR", sans-serif;
+    }
+    .font-mono {
+      font-family: "Source Code Pro", monospace;
+    }
+    .cad-grid {
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(to right, #E2E8F0 1px, transparent 1px),
+        linear-gradient(to bottom, #E2E8F0 1px, transparent 1px),
+        linear-gradient(to right, #F1F5F9 1px, transparent 1px),
+        linear-gradient(to bottom, #F1F5F9 1px, transparent 1px);
+      background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+    }
+    input[type="range"].timeline-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      background: #E2E8F0;
+      border-radius: 3px;
+      outline: none;
+    }
+    input[type="range"].timeline-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 16px;
+      border-radius: 2px;
+      background: #2563EB;
+      cursor: pointer;
+      border: 1px solid #FFFFFF;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-tint selection:text-on-primary-tint">
+  <div class="min-h-[1024px] flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. TOP HEADER BAR (44px) — Exact shell parity -->
+    <header class="h-[44px] min-h-[44px] bg-surface-elevated border-b border-outline px-md grid grid-cols-[auto_1fr_auto] items-center gap-md">
+      <!-- Left: App Title + Machine Badge -->
+      <div class="flex items-center gap-sm">
+        <div class="w-6 h-6 rounded-sm bg-secondary text-on-secondary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">precision_manufacturing</span>
+        </div>
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">NC 실습실</span>
+        <span data-design-text-token="label-sm" class="px-xs py-xs rounded-sm bg-primary-tint text-on-primary-tint border border-outline font-label text-label-sm">현대위아 F400 · 3축 MCT</span>
+      </div>
+
+      <!-- Center: Machine Profile Selector + 2-Mode Pill Toggle -->
+      <div class="flex items-center justify-center gap-sm overflow-hidden">
+        <nav aria-label="기종 선택" class="inline-flex items-center bg-surface p-xs rounded-sm border border-outline">
+          <button type="button" data-machine="hwacheon-200a" class="machine-btn px-sm py-xs rounded-xs text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+            <span data-design-text-token="label-sm">화천 HI-TECH 200A</span>
+          </button>
+          <button type="button" data-machine="wia-skt160lc" class="machine-btn px-sm py-xs rounded-xs text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+            <span data-design-text-token="label-sm">현대위아 SKT160LC</span>
+          </button>
+          <button type="button" data-machine="wia-f400" class="machine-btn px-sm py-xs rounded-xs bg-surface-elevated text-on-surface border border-outline font-label text-label-sm shadow-xs">
+            <span data-design-text-token="label-sm">현대위아 F400</span>
+          </button>
+          <button type="button" data-machine="wia-kf4600" class="machine-btn px-sm py-xs rounded-xs text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+            <span data-design-text-token="label-sm">현대위아 KF4600</span>
+          </button>
+        </nav>
+
+        <div role="tablist" aria-label="작업 모드" class="inline-flex items-center bg-surface p-xs rounded-sm border border-outline">
+          <button role="tab" aria-selected="false" type="button" class="px-sm py-xs rounded-xs text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-tactile-press">
+            <span data-design-text-token="label-sm">조작·셋업 Operate</span>
+          </button>
+          <button role="tab" aria-selected="true" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="px-sm py-xs rounded-xs bg-primary text-on-primary font-label text-label-sm transition-colors duration-tactile-press">
+            <span data-design-text-token="label-sm">코드·검증 Verify</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Safety Door Toggle + Checklist + Shortcut Badge -->
+      <div class="flex items-center gap-xs">
+        <button id="door-toggle" type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-safe-tint text-on-safe-tint border border-outline font-label text-label-sm">
+          <span id="door-dot" class="w-2 h-2 rounded-full bg-safe"></span>
+          <span id="door-label" data-design-text-token="label-sm">안전문 닫힘</span>
+        </button>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="셋업 체크리스트" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-elevated text-on-surface border border-outline hover:bg-surface-muted transition-colors duration-tactile-press">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">checklist</span>
+        </button>
+        <span data-design-text-token="mono-sm" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface text-secondary border border-outline font-mono text-mono-sm" title="단축키 도움말 (S)">S</span>
+      </div>
+    </header>
+
+    <!-- 2. SLIM ACTION BAR (40px) — Exact 6 single-row buttons -->
+    <div class="h-10 min-h-10 bg-surface border-b border-outline px-md flex items-center gap-xs">
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-surface-elevated text-on-surface border border-outline hover:bg-surface-muted transition-colors duration-tactile-press">
+        <span class="material-symbols-outlined text-title-sm text-secondary" aria-hidden="true">deployed_code</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">소재 설정</span>
+      </button>
+
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-surface-elevated text-on-surface border border-outline hover:bg-surface-muted transition-colors duration-tactile-press">
+        <span class="material-symbols-outlined text-title-sm text-secondary" aria-hidden="true">build</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">공구/홀더</span>
+      </button>
+
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-surface-elevated text-on-surface border border-outline hover:bg-surface-muted transition-colors duration-tactile-press">
+        <span class="material-symbols-outlined text-title-sm text-secondary" aria-hidden="true">my_location</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">원점·보정(G54/OFFSET)</span>
+      </button>
+
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-surface-elevated text-on-surface border border-outline hover:bg-surface-muted transition-colors duration-tactile-press">
+        <span class="material-symbols-outlined text-title-sm text-secondary" aria-hidden="true">straighten</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">측정(캘리퍼스)</span>
+      </button>
+
+      <button id="btn-reset" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-surface-elevated text-on-surface border border-outline hover:bg-surface-muted transition-colors duration-tactile-press">
+        <span class="material-symbols-outlined text-title-sm text-secondary" aria-hidden="true">restart_alt</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">리셋</span>
+      </button>
+
+      <button id="btn-estop" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="ml-auto inline-flex items-center gap-xs px-md py-xs rounded-sm bg-danger text-on-danger border border-danger hover:opacity-90 active:translate-y-px transition-colors duration-tactile-press">
+        <span class="material-symbols-outlined text-title-sm" aria-hidden="true">emergency_home</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md tracking-wide">E-STOP</span>
+      </button>
+    </div>
+
+    <!-- 3. MAIN WORKSPACE (Verify Preset — 3-Panel Engineering Layout) -->
+    <main class="flex-1 flex flex-col min-h-0 overflow-hidden">
+
+      <!-- TOP SPLIT: Left 360px NC Code Editor + Center 3D MCT Viewport -->
+      <div class="flex-1 flex min-h-0 overflow-hidden">
+
+        <!-- 1) LEFT DOCKED PANEL (360px): CIMCO-grade NC Code Editor -->
+        <aside aria-label="NC 코드 에디터" class="w-[360px] min-w-[360px] max-w-[360px] shrink-0 bg-surface-elevated border-r border-outline flex flex-col min-h-0">
+
+          <!-- Compact Editor Toolbar -->
+          <div class="px-sm py-xs bg-surface border-b border-outline flex items-center justify-between gap-xs">
+            <div class="flex items-center gap-xs">
+              <!-- Font Size Control (11-18px) -->
+              <div class="inline-flex items-center border border-outline rounded-sm bg-surface-elevated">
+                <button id="font-dec" type="button" aria-label="글자 크기 줄이기" class="px-xs py-xs text-on-surface hover:bg-surface-muted font-mono text-mono-sm border-r border-outline">-</button>
+                <span id="font-size-val" data-design-text-token="mono-sm" class="px-xs font-mono text-mono-sm text-on-surface tabular-nums">12px</span>
+                <button id="font-inc" type="button" aria-label="글자 크기 키우기" class="px-xs py-xs text-on-surface hover:bg-surface-muted font-mono text-mono-sm border-l border-outline">+</button>
+              </div>
+
+              <!-- Syntax Color Popover Button -->
+              <div class="relative">
+                <button id="syntax-btn" type="button" aria-label="문법 강조 색상 범례" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-elevated text-secondary border border-outline hover:bg-surface-muted">
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">palette</span>
+                </button>
+                <div id="syntax-popover" hidden class="absolute left-0 top-8 z-20 w-44 bg-surface-elevated border border-outline rounded-sm p-sm shadow-sm space-y-xs font-mono text-mono-sm">
+                  <div class="font-label text-label-sm text-secondary border-b border-outline pb-xs">문법 색상 규칙</div>
+                  <div class="flex justify-between"><span class="text-primary font-bold">G00 / G01</span><span>G-Code</span></div>
+                  <div class="flex justify-between"><span class="text-code-m font-bold">M03 / M06</span><span>M-Code</span></div>
+                  <div class="flex justify-between"><span class="text-on-surface font-bold">X / Y / Z</span><span>Axis</span></div>
+                  <div class="flex justify-between"><span class="text-code-param font-bold">F / S / T / H</span><span>Param</span></div>
+                  <div class="flex justify-between"><span class="text-code-comment">(...)</span><span>Comment</span></div>
+                </div>
+              </div>
+
+              <!-- Search Button -->
+              <button type="button" aria-label="코드 검색" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-elevated text-secondary border border-outline hover:bg-surface-muted">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">search</span>
+              </button>
+            </div>
+
+            <!-- Error Badge: 충돌 1건 -->
+            <button id="err-badge" type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-danger-tint text-on-danger-tint border border-outline font-label text-label-sm">
+              <span class="w-2 h-2 rounded-full bg-danger"></span>
+              <span data-design-text-token="label-sm">충돌 1건</span>
+            </button>
+          </div>
+
+          <!-- Program File Header -->
+          <div class="px-sm py-xs bg-surface-muted border-b border-outline flex items-center justify-between font-mono text-mono-sm">
+            <span data-design-text-token="mono-sm" class="text-secondary font-semibold">O0400_POCKET_50X50.NC</span>
+            <span data-design-text-token="mono-sm" class="text-on-surface-muted">22 LINES</span>
+          </div>
+
+          <!-- Line-Numbered Monospace G-Code Listing -->
+          <div id="code-lines" class="flex-1 overflow-y-auto font-mono text-body-sm tabular-nums divide-y divide-surface-muted">
+            <div class="code-row grid grid-cols-[44px_1fr] items-center px-xs py-xs" data-line="1">
+              <span class="text-on-surface-muted text-right pr-sm select-none">01</span>
+              <span class="text-code-comment">%</span>
+            </div>
+            <div class="code-row grid grid-cols-[44px_1fr] items-center px-xs py-xs" data-line="2">
+              <span class="text-on-surface-muted text-right pr-sm select-none">02</span>
+              <span><span class="text-on-surface font-semibold">O0400</span> <span class="text-code-comment">(50X50X25 AL6061 POCKET)</span></span>
+            </div>
+            <div class="code-row grid grid-cols-[44px_1fr] items-center px-xs py-xs" data-line="3">
+              <span class="text-on-surface-muted text-right pr-sm select-none">03</span>
+              <span><span class="text-primary font-semibold">G90 G80 G40 G49</span> <span class="text-code-comment">(SAFE START)</span></span>
+            </div>
+            <div class="code-row grid grid-cols-[44px_1fr] items-center px-xs py-xs" data-line="4">
+              <span class="text-on-surface-muted text-right pr-sm select-none">04</span>
+              <span><span class="text-code-param font-semibold">T01</span> <span class="text-code-m font-semibold">M06</span> <span class="text-code-comment">(BT40 Ø10 ENDMILL)</span></span>
+            </div>
+            <div class="code-row grid grid-cols-[44px_1fr] items-center px-xs py-xs" data-line="5">
+              <span class="text-on-surface-muted text-right pr-sm select-none">05</span>
+              <span><span class="text-primary font-semibold">G00 G54</span> <span class="text-on-surface font-semibold">X0.0 Y0.0</span> <span class="text-code-param font-semibold">S3000</span> <span class="text-code-m font-semibold">M03</span></span>
+            </div>
+            <div class="code-row grid grid-cols-[44px_1fr] items-center px-xs py-xs" data-line="6">
+              <span class="text-on-surface-muted text-right pr-sm select-none">06</span>
+              <span><span class="text-primary font-semibold">G43</span> <span class="text-on-surface font-semibold">Z50.0</span> <span class="text-code-param font-semibold">H01</span> <span class="text-code-m font-semibold">M08</span></span>
+            </div>
+            <div class="code-row grid grid-cols-[44px_1fr] items-center px-xs py-xs" data-line="7">
+              <span class="text-on-surface-muted text-right pr-sm select-none">07</span>
+              <span><span class="text-primary font-semibold">G00</span> <span class="text-on-surface font-semibold">Z5.0</span></span>
+            </div>
+            <div class="code-row grid grid-cols-[44px_1fr] items-center px-xs py-xs" data-line="8">
+              <span class="text-on-surface-muted text-right pr-sm select-none">08</span>
+              <span><span class="text-primary font-semibold">G01</span> <span class="text-on-surface font-semibold">Z-5.0</span> <span class="text-code-param font-semibold">F120</span></span>
+            </div>
+            <div class="code-row grid grid-cols-[44px_1fr] items-center px-xs py-xs" data-line="9">
+              <span class="text-on-surface-muted text-right pr-sm select-none">09</span>
+              <span><span class="text-primary font-semibold">G01</span> <span class="text-on-surface font-semibold">X25.0 Y25.0</span> <span class="text-code-param font-semibold">F200</span></span>
+            </div>
+            <div class="code-row grid grid-cols-[44px_1fr] items-center px-xs py-xs" data-line="10">
+              <span class="text-on-surface-muted text-right pr-sm select-none">10</span>
+              <span><span class="text-primary font-semibold">G01</span> <span class="text-on-surface font-semibold">X-25.0</span></span>
+            </div>
+            <div class="code-row grid grid-cols-[44px_1fr] items-center px-xs py-xs" data-line="11">
+              <span class="text-on-surface-muted text-right pr-sm select-none">11</span>
+              <span><span class="text-primary font-semibold">G01</span> <span class="text-on-surface font-semibold">Y-25.0</span></span>
+            </div>
+            <div class="code-row grid grid-cols-[44px_1fr] items-center px-xs py-xs" data-line="12">
+              <span class="text-on-surface-muted text-right pr-sm select-none">12</span>
+              <span><span class="text-primary font-semibold">G01</span> <span class="text-on-surface font-semibold">X25.0</span></span>
+            </div>
+            <div class="code-row grid grid-cols-[44px_1fr] items-center px-xs py-xs" data-line="13">
+              <span class="text-on-surface-muted text-right pr-sm select-none">13</span>
+              <span><span class="text-primary font-semibold">G00</span> <span class="text-on-surface font-semibold">Z25.0</span></span>
+            </div>
+            <!-- Line 14: Execution Arrow ▶ -->
+            <div class="code-row grid grid-cols-[44px_1fr] items-center px-xs py-xs bg-primary-tint" data-line="14">
+              <span class="flex items-center justify-end gap-xs pr-sm select-none">
+                <span class="text-primary font-bold">▶</span>
+                <span class="text-primary font-bold">14</span>
+              </span>
+              <span><span class="text-on-surface font-semibold">N140</span> <span class="text-primary font-semibold">G00</span> <span class="text-on-surface font-semibold">X0.0 Y0.0</span></span>
+            </div>
+            <div class="code-row grid grid-cols-[44px_1fr] items-center px-xs py-xs" data-line="15">
+              <span class="text-on-surface-muted text-right pr-sm select-none">15</span>
+              <span><span class="text-on-surface font-semibold">N150</span> <span class="text-code-param font-semibold">T02</span> <span class="text-code-m font-semibold">M06</span> <span class="text-code-comment">(DRILL)</span></span>
+            </div>
+            <div class="code-row grid grid-cols-[44px_1fr] items-center px-xs py-xs" data-line="16">
+              <span class="text-on-surface-muted text-right pr-sm select-none">16</span>
+              <span><span class="text-on-surface font-semibold">N160</span> <span class="text-primary font-semibold">G00 G54</span> <span class="text-on-surface font-semibold">X0.0 Y0.0</span> <span class="text-code-param font-semibold">S2400</span> <span class="text-code-m font-semibold">M03</span></span>
+            </div>
+            <div class="code-row grid grid-cols-[44px_1fr] items-center px-xs py-xs" data-line="17">
+              <span class="text-on-surface-muted text-right pr-sm select-none">17</span>
+              <span><span class="text-on-surface font-semibold">N170</span> <span class="text-primary font-semibold">G00</span> <span class="text-on-surface font-semibold">Z10.0</span> <span class="text-code-comment">(MISSING G43 H02!)</span></span>
+            </div>
+            <!-- Line 18: Red Exclamation Marker ! -->
+            <div id="code-line-18" class="code-row grid grid-cols-[44px_1fr] items-center px-xs py-xs bg-danger-tint border-l-2 border-danger" data-line="18">
+              <span class="flex items-center justify-end gap-xs pr-sm select-none">
+                <span class="inline-flex items-center justify-center w-4 h-4 rounded-xs bg-danger text-on-danger font-bold">!</span>
+                <span class="text-on-danger-tint font-bold">18</span>
+              </span>
+              <span><span class="text-on-danger-tint font-bold">N180</span> <span class="text-primary font-semibold">G00</span> <span class="text-on-surface font-bold">Z-15.0</span></span>
+            </div>
+            <div class="code-row grid grid-cols-[44px_1fr] items-center px-xs py-xs" data-line="19">
+              <span class="text-on-surface-muted text-right pr-sm select-none">19</span>
+              <span><span class="text-on-surface font-semibold">N190</span> <span class="text-primary font-semibold">G01</span> <span class="text-on-surface font-semibold">Z-10.0</span> <span class="text-code-param font-semibold">F150</span></span>
+            </div>
+            <div class="code-row grid grid-cols-[44px_1fr] items-center px-xs py-xs" data-line="20">
+              <span class="text-on-surface-muted text-right pr-sm select-none">20</span>
+              <span><span class="text-on-surface font-semibold">N200</span> <span class="text-primary font-semibold">G00</span> <span class="text-on-surface font-semibold">Z50.0</span> <span class="text-code-m font-semibold">M09</span></span>
+            </div>
+            <div class="code-row grid grid-cols-[44px_1fr] items-center px-xs py-xs" data-line="21">
+              <span class="text-on-surface-muted text-right pr-sm select-none">21</span>
+              <span><span class="text-on-surface font-semibold">N210</span> <span class="text-code-m font-semibold">M30</span></span>
+            </div>
+            <div class="code-row grid grid-cols-[44px_1fr] items-center px-xs py-xs" data-line="22">
+              <span class="text-on-surface-muted text-right pr-sm select-none">22</span>
+              <span class="text-code-comment">%</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- 2) CENTER MAIN VIEWPORT: 3D 3-Axis MCT Machining Zone -->
+        <section aria-label="3D MCT 검증 뷰포트" class="flex-1 relative cad-grid overflow-hidden flex items-center justify-center">
+
+          <!-- Top-Left Floating Mini Segmented Control: 외관 | 투명 | 가공부 -->
+          <div class="absolute top-md left-md z-10 inline-flex bg-surface-elevated border border-outline rounded-sm p-xs shadow-xs">
+            <button type="button" data-view="solid" class="view-mode-btn px-sm py-xs rounded-xs text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+              <span data-design-text-token="label-sm">외관</span>
+            </button>
+            <button type="button" data-view="xray" class="view-mode-btn px-sm py-xs rounded-xs text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+              <span data-design-text-token="label-sm">투명</span>
+            </button>
+            <button type="button" data-view="zone" class="view-mode-btn px-sm py-xs rounded-xs bg-primary text-on-primary font-label text-label-sm">
+              <span data-design-text-token="label-sm">가공부</span>
+            </button>
+          </div>
+
+          <!-- Top-Right: ViewCube + Virtual Caliper Readout Badge -->
+          <div class="absolute top-md right-md z-10 flex flex-col items-end gap-xs">
+            <div class="flex items-start gap-xs">
+              <!-- Virtual Caliper Measurement Readout Badge -->
+              <div class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-surface-elevated border border-outline shadow-xs">
+                <span class="material-symbols-outlined text-title-sm text-secondary" aria-hidden="true">straighten</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">깊이 10.000mm · 오차 0.000mm</span>
+              </div>
+
+              <!-- 3D ViewCube -->
+              <div class="w-16 h-16 bg-surface-elevated border border-outline rounded-sm shadow-xs flex items-center justify-center p-xs" title="3D ViewCube (ISO)">
+                <svg viewBox="0 0 64 64" class="w-full h-full" aria-label="3D ViewCube">
+                  <polygon points="32,8 54,18 32,28 10,18" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"></polygon>
+                  <polygon points="10,18 32,28 32,54 10,44" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"></polygon>
+                  <polygon points="32,28 54,18 54,44 32,54" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.2"></polygon>
+                  <text x="32" y="21" text-anchor="middle" font-size="7" font-weight="700" fill="#2563EB" font-family="Source Code Pro">TOP</text>
+                  <text x="21" y="40" text-anchor="middle" font-size="7" font-weight="700" fill="#0F172A" font-family="Source Code Pro">FRONT</text>
+                  <text x="43" y="40" text-anchor="middle" font-size="7" font-weight="700" fill="#334155" font-family="Source Code Pro">R</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center 3D MCT Machining Scene: Precision Vise + Parallels + 50x50x25mm Block + BT40 Endmill + HAZ-07 -->
+          <div class="w-full h-full flex items-center justify-center px-lg">
+            <svg id="mct-viewport-svg" viewBox="0 0 900 440" class="w-full max-w-[840px] h-auto select-none" aria-label="3축 MCT 3D 가공 및 충돌 검증 뷰">
+              <defs>
+                <pattern id="mct-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#CBD5E1" stroke-width="1"></line>
+                </pattern>
+              </defs>
+
+              <!-- Machine T-Slot Table Base -->
+              <g id="mct-table">
+                <polygon points="150,340 750,340 810,395 90,395" fill="#F1F5F9" stroke="#475569" stroke-width="1.5"></polygon>
+                <line x1="130" y1="360" x2="770" y2="360" stroke="#CBD5E1" stroke-width="2"></line>
+                <line x1="112" y1="378" x2="788" y2="378" stroke="#CBD5E1" stroke-width="2"></line>
+              </g>
+
+              <!-- Precision Machine Vise & Parallels -->
+              <g id="precision-vise">
+                <!-- Vise Base -->
+                <rect x="240" y="298" width="420" height="44" rx="2" fill="#E2E8F0" stroke="#334155" stroke-width="1.6"></rect>
+                <!-- Fixed Jaw (Left) -->
+                <rect x="255" y="246" width="52" height="52" rx="1" fill="#CBD5E1" stroke="#1E293B" stroke-width="1.5"></rect>
+                <!-- Movable Jaw (Right) -->
+                <rect x="593" y="246" width="52" height="52" rx="1" fill="#CBD5E1" stroke="#1E293B" stroke-width="1.5"></rect>
+                <!-- Vise Leadscrew Handle -->
+                <rect x="645" y="314" width="38" height="12" rx="1" fill="#94A3B8" stroke="#334155" stroke-width="1.2"></rect>
+                <circle cx="688" cy="320" r="8" fill="#64748B" stroke="#1E293B" stroke-width="1.2"></circle>
+                <!-- Parallels -->
+                <rect x="307" y="286" width="286" height="12" fill="#94A3B8" stroke="#334155" stroke-width="1.2"></rect>
+                <text x="450" y="356" text-anchor="middle" font-family="Radio Canada Big, Noto Sans KR" font-size="11" font-weight="600" fill="#1E3A5F">PRECISION VISE + PARALLELS</text>
+              </g>
+
+              <!-- 50x50x25mm Aluminum Stock Block -->
+              <g id="mct-stock">
+                <rect id="mct-stock-body" x="315" y="196" width="270" height="90" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.8"></rect>
+                <!-- Machined Pocket Cavity Preview -->
+                <rect x="360" y="196" width="180" height="30" fill="#ECFDF5" stroke="#059669" stroke-width="1.2" stroke-dasharray="3 2"></rect>
+                <!-- Stock Dimension Label -->
+                <rect x="326" y="252" width="144" height="22" rx="2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"></rect>
+                <text x="398" y="267" text-anchor="middle" font-family="Source Code Pro" font-size="11" font-weight="700" fill="#0F172A">50×50×25mm AL6061</text>
+              </g>
+
+              <!-- Toolpath: Dashed Blue (G00 Rapid) & Solid Green (G01 Cut) -->
+              <g id="mct-toolpaths">
+                <!-- G00 Rapid Approach -->
+                <polyline points="290,110 375,110 375,180" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="6 4"></polyline>
+                <!-- G01 Cutting Pass -->
+                <polyline points="375,180 375,226 525,226 525,180" fill="none" stroke="#059669" stroke-width="2.2"></polyline>
+                <!-- G00 Rapid Overtravel to Collision Point -->
+                <line x1="450" y1="130" x2="450" y2="212" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 3"></line>
+
+                <!-- Toolpath Legend -->
+                <g transform="translate(650, 96)">
+                  <rect x="0" y="0" width="175" height="62" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"></rect>
+                  <line x1="12" y1="18" x2="42" y2="18" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="5 3"></line>
+                  <text x="50" y="22" font-family="Source Code Pro" font-size="11" font-weight="600" fill="#0F172A">G00 Rapid</text>
+                  <line x1="12" y1="36" x2="42" y2="36" stroke="#059669" stroke-width="2.2"></line>
+                  <text x="50" y="40" font-family="Source Code Pro" font-size="11" font-weight="600" fill="#0F172A">G01 Cut</text>
+                  <circle cx="27" cy="52" r="4" fill="#DC2626"></circle>
+                  <text x="50" y="55" font-family="Source Code Pro" font-size="11" font-weight="700" fill="#DC2626">Collision</text>
+                </g>
+              </g>
+
+              <!-- BT40 Spindle + Endmill Holder -->
+              <g id="bt40-spindle" transform="translate(450, 40)">
+                <!-- BT40 Taper / Flange -->
+                <rect x="-32" y="0" width="64" height="36" rx="2" fill="#CBD5E1" stroke="#334155" stroke-width="1.5"></rect>
+                <rect x="-38" y="36" width="76" height="14" rx="1" fill="#94A3B8" stroke="#1E293B" stroke-width="1.5"></rect>
+                <!-- Collet Chuck -->
+                <polygon points="-24,50 24,50 18,92 -18,92" fill="#475569" stroke="#0F172A" stroke-width="1.5"></polygon>
+                <!-- Endmill Cutter -->
+                <rect x="-7" y="92" width="14" height="80" fill="#D97706" stroke="#78350F" stroke-width="1.4"></rect>
+                <line x1="-7" y1="112" x2="7" y2="124" stroke="#78350F" stroke-width="1"></line>
+                <line x1="-7" y1="132" x2="7" y2="144" stroke="#78350F" stroke-width="1"></line>
+                <line x1="-7" y1="152" x2="7" y2="164" stroke="#78350F" stroke-width="1"></line>
+                <text x="48" y="47" font-family="Source Code Pro" font-size="11" font-weight="700" fill="#1E3A5F">BT40 HOLDER</text>
+              </g>
+
+              <!-- Vivid Red Collision Highlight Sphere + HAZ-07 Label -->
+              <g id="collision-marker" transform="translate(450, 212)">
+                <circle cx="0" cy="0" r="22" fill="#DC2626" fill-opacity="0.20" stroke="#DC2626" stroke-width="2"></circle>
+                <circle cx="0" cy="0" r="8" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                <!-- Callout Line & Badge -->
+                <line x1="20" y1="-10" x2="72" y2="-38" stroke="#DC2626" stroke-width="1.5"></line>
+                <rect x="72" y="-56" width="290" height="28" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"></rect>
+                <text x="84" y="-38" font-family="Source Code Pro, Noto Sans KR" font-size="11" font-weight="700" fill="#991B1B">HAZ-07: H 보정 누락 충돌 (침투 4.200mm)</text>
+              </g>
+
+              <!-- Coordinate Triad -->
+              <g transform="translate(70, 395)">
+                <line x1="0" y1="0" x2="0" y2="-40" stroke="#059669" stroke-width="2"></line>
+                <polygon points="0,-44 -4,-36 4,-36" fill="#059669"></polygon>
+                <text x="-4" y="-50" font-family="Source Code Pro" font-size="11" font-weight="700" fill="#059669">+Z</text>
+                <line x1="0" y1="0" x2="44" y2="0" stroke="#DC2626" stroke-width="2"></line>
+                <polygon points="48,0 40,-4 40,4" fill="#DC2626"></polygon>
+                <text x="52" y="4" font-family="Source Code Pro" font-size="11" font-weight="700" fill="#DC2626">+X</text>
+              </g>
+            </svg>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- 3) BOTTOM DOCKED VERIFICATION DOCK (180px height) -->
+      <section aria-label="검증 타임라인 및 충돌 블랙박스 로그" class="h-[180px] min-h-[180px] max-h-[180px] bg-surface-elevated border-t border-outline flex flex-col shrink-0">
+
+        <!-- Top Strip: 0-100% Interactive Timeline Scrubber Bar with Red Collision Tick Marks -->
+        <div class="px-md py-xs bg-surface border-b border-outline flex items-center gap-md">
+          <!-- Play/Pause & Step Controls -->
+          <div class="flex items-center gap-xs">
+            <button type="button" id="step-back" aria-label="이전 블록" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-elevated text-on-surface border border-outline hover:bg-surface-muted">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">skip_previous</span>
+            </button>
+            <button type="button" id="play-toggle" aria-label="시뮬레이션 재생/일시정지" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-primary text-on-primary border border-primary hover:opacity-90">
+              <span id="play-icon" class="material-symbols-outlined text-title-sm" aria-hidden="true">play_arrow</span>
+            </button>
+            <button type="button" id="step-fwd" aria-label="다음 블록" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-surface-elevated text-on-surface border border-outline hover:bg-surface-muted">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">skip_next</span>
+            </button>
+          </div>
+
+          <!-- Scrubber Track with Red Collision Tick -->
+          <div class="flex-1 relative flex items-center">
+            <input id="timeline-slider" type="range" min="0" max="100" value="68" class="timeline-slider w-full" aria-label="검증 타임라인 (0~100%)">
+            <!-- Red Tick Mark at 68% (N180 HAZ-07) -->
+            <div class="absolute left-[68%] -top-1 w-1 h-4 bg-danger pointer-events-none" title="HAZ-07 충돌 시점 (68%)"></div>
+          </div>
+
+          <span id="timeline-pct" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums w-28 text-right">68% · N180/240</span>
+        </div>
+
+        <!-- Main Body: Compact "충돌 블랙박스 로그" Data Table -->
+        <div class="flex-1 overflow-y-auto px-md py-xs">
+          <div class="flex items-center justify-between mb-xs">
+            <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-secondary">충돌 블랙박스 로그</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-danger-tint">총 1건 감지 · 블록 클릭 시 코드/뷰포트 연동</span>
+          </div>
+
+          <table class="w-full text-left border-collapse border border-outline font-mono text-mono-sm tabular-nums">
+            <thead class="bg-surface text-secondary border-b border-outline">
+              <tr>
+                <th class="py-xs px-sm border-r border-outline font-label text-label-sm">블록</th>
+                <th class="py-xs px-sm border-r border-outline font-label text-label-sm">위험 ID</th>
+                <th class="py-xs px-sm border-r border-outline font-label text-label-sm">충돌 쌍</th>
+                <th class="py-xs px-sm border-r border-outline font-label text-label-sm">침투/초과량(mm)</th>
+                <th class="py-xs px-sm font-label text-label-sm">원인 요약</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="log-row-haz07" class="bg-danger-tint text-on-danger-tint cursor-pointer border-b border-outline">
+                <td class="py-xs px-sm border-r border-outline font-bold">N180</td>
+                <td class="py-xs px-sm border-r border-outline font-bold">HAZ-07</td>
+                <td class="py-xs px-sm border-r border-outline">Holder ↔ Stock</td>
+                <td class="py-xs px-sm border-r border-outline font-bold">4.200 mm</td>
+                <td class="py-xs px-sm font-body text-body-sm">G43 H 보정 누락으로 Z 과침투</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- 4. BOTTOM STATUS BAR (28px) — Exact shell parity -->
+    <footer class="h-7 min-h-7 bg-surface-elevated border-t border-outline px-md flex items-center justify-between font-mono text-mono-sm tabular-nums">
+      <div class="flex items-center gap-lg">
+        <span data-design-text-token="mono-sm" class="text-on-surface font-semibold">N180 / 240</span>
+        <span data-design-text-token="mono-sm" class="text-secondary">G00 G90 G54 G49 S2400 F150 T02</span>
+      </div>
+      <div class="flex items-center gap-xs text-on-danger-tint">
+        <span class="w-2 h-2 rounded-full bg-danger"></span>
+        <span data-design-text-token="mono-sm">충돌 감지 · HAZ-07 · 00:18</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Font size control (11-18px)
+      let codeFontSize = 12;
+      const codeLines = document.getElementById('code-lines');
+      const fontVal = document.getElementById('font-size-val');
+      document.getElementById('font-inc').addEventListener('click', () => {
+        if (codeFontSize < 18) {
+          codeFontSize += 1;
+          codeLines.style.fontSize = codeFontSize + 'px';
+          fontVal.textContent = codeFontSize + 'px';
+        }
+      });
+      document.getElementById('font-dec').addEventListener('click', () => {
+        if (codeFontSize > 11) {
+          codeFontSize -= 1;
+          codeLines.style.fontSize = codeFontSize + 'px';
+          fontVal.textContent = codeFontSize + 'px';
+        }
+      });
+
+      // Syntax Color Popover
+      const syntaxBtn = document.getElementById('syntax-btn');
+      const syntaxPop = document.getElementById('syntax-popover');
+      syntaxBtn.addEventListener('click', () => {
+        syntaxPop.hidden = !syntaxPop.hidden;
+      });
+
+      // Bidirectional link: Log Row / Error Badge <-> Line 18 & Collision Marker
+      const line18 = document.getElementById('code-line-18');
+      const logRow = document.getElementById('log-row-haz07');
+      const errBadge = document.getElementById('err-badge');
+      const timelineSlider = document.getElementById('timeline-slider');
+      const timelinePct = document.getElementById('timeline-pct');
+
+      function focusCollision() {
+        line18.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        timelineSlider.value = 68;
+        timelinePct.textContent = '68% · N180/240';
+      }
+      logRow.addEventListener('click', focusCollision);
+      errBadge.addEventListener('click', focusCollision);
+
+      // Timeline Scrubber
+      timelineSlider.addEventListener('input', () => {
+        const val = parseInt(timelineSlider.value, 10);
+        const blk = Math.max(10, Math.round((val / 100) * 240));
+        timelinePct.textContent = `${val}% · N${blk}/240`;
+      });
+
+      // Play/Pause Toggle
+      const playBtn = document.getElementById('play-toggle');
+      const playIcon = document.getElementById('play-icon');
+      let playing = false;
+      playBtn.addEventListener('click', () => {
+        playing = !playing;
+        playIcon.textContent = playing ? 'pause' : 'play_arrow';
+      });
+
+      // Viewport Display Mode (외관 | 투명 | 가공부)
+      const viewBtns = document.querySelectorAll('.view-mode-btn');
+      const stockBody = document.getElementById('mct-stock-body');
+      viewBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          viewBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-primary', active);
+            b.classList.toggle('text-on-primary', active);
+            b.classList.toggle('text-on-surface-muted', !active);
+          });
+          const mode = btn.getAttribute('data-view');
+          if (stockBody) {
+            stockBody.setAttribute('fill', mode === 'xray' ? 'url(#mct-hatch)' : '#F8FAFC');
+            stockBody.setAttribute('fill-opacity', mode === 'xray' ? '0.65' : '1');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

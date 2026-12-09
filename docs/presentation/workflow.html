@@ -1,0 +1,1300 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>NC 실습실 · 노드형 시스템 워크플로우</title>
+<style>
+  :root {
+    --bg: #f2f4f6;
+    --surface: #ffffff;
+    --surface-sub: #f9fafb;
+    --line: #e5e8eb;
+    --line-strong: #d1d6db;
+    --text: #191f28;
+    --text-sub: #4e5968;
+    --text-muted: #8b95a1;
+    --blue: #3182f6;
+    --blue-bg: #e8f3ff;
+    --blue-dark: #1b64da;
+    --green: #059669;
+    --green-bg: #ecfdf5;
+    --amber: #d97706;
+    --amber-bg: #fffbeb;
+    --purple: #6366f1;
+    --purple-bg: #eef2ff;
+    --slate: #334155;
+    --slate-bg: #f1f5f9;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+    --radius: 12px;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+    --sans: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; font-family: var(--sans); color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+
+  /* Top Bar */
+  .topbar {
+    height: 52px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    gap: 16px;
+    position: relative;
+    z-index: 30;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: #191f28;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+  }
+  .brand-title { font-size: 14px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+  .brand-sub { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+  }
+  .chip {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text-sub);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .chip:hover { border-color: var(--line-strong); color: var(--text); }
+  .chip.active { background: #191f28; border-color: #191f28; color: #ffffff; }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .tool-btn {
+    height: 30px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text-sub);
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    transition: all 0.15s ease;
+  }
+  .tool-btn:hover { border-color: var(--line-strong); color: var(--text); background: var(--surface-sub); }
+  .zoom-readout {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--text-sub);
+    min-width: 44px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Main Workspace */
+  .workspace {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 52px);
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* Dot-grid Canvas Viewport */
+  .flow-viewport {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--bg);
+    background-image: radial-gradient(#d1d6db 1px, transparent 1px);
+    background-size: 24px 24px;
+    cursor: grab;
+    user-select: none;
+  }
+  .flow-viewport.dragging { cursor: grabbing; }
+
+  .flow-board {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1980px;
+    height: 980px;
+    transform-origin: 0 0;
+  }
+
+  /* Zone Columns */
+  .zone-col {
+    position: absolute;
+    top: 32px;
+    bottom: 32px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.56);
+    border: 1px dashed #d1d6db;
+    pointer-events: none;
+  }
+  .zone-header {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .zone-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--text-sub);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .zone-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+  .zone-count {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* SVG Edges Layer */
+  .edges-svg {
+    position: absolute;
+    inset: 0;
+    width: 1980px;
+    height: 980px;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .edge-path {
+    fill: none;
+    stroke: #b0b8c1;
+    stroke-width: 1.8;
+    transition: stroke 0.15s ease, stroke-width 0.15s ease, opacity 0.15s ease;
+  }
+  .edge-path.dimmed { opacity: 0.16; }
+  .edge-path.active {
+    stroke: var(--blue);
+    stroke-width: 2.6;
+    opacity: 1;
+  }
+
+  /* Node Cards */
+  .node-card {
+    position: absolute;
+    width: 296px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 13px 15px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+  }
+  .node-card:hover {
+    border-color: var(--blue);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+  .node-card.selected {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(49, 130, 246, 0.16), var(--shadow-md);
+  }
+  .node-card.related {
+    border-color: #93c5fd;
+    box-shadow: var(--shadow-md);
+  }
+  .node-card.dimmed { opacity: 0.25; }
+
+  .node-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 7px;
+  }
+  .node-code {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: var(--blue-bg);
+    color: var(--blue-dark);
+    letter-spacing: 0.01em;
+  }
+  .node-card[data-zone="data"] .node-code { background: var(--slate-bg); color: var(--slate); }
+  .node-card[data-zone="spec"] .node-code { background: var(--purple-bg); color: var(--purple); }
+  .node-card[data-zone="core"] .node-code { background: var(--blue-bg); color: var(--blue-dark); }
+  .node-card[data-zone="ui"] .node-code { background: var(--amber-bg); color: var(--amber); }
+  .node-card[data-zone="verify"] .node-code { background: var(--green-bg); color: var(--green); }
+
+  .node-status {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--green);
+    background: var(--green-bg);
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .node-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .node-desc {
+    font-size: 11.8px;
+    color: var(--text-sub);
+    line-height: 1.45;
+    margin-bottom: 9px;
+  }
+  .node-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #f2f4f6;
+  }
+  .node-tag {
+    font-family: var(--mono);
+    font-size: 10.8px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .node-rel-cnt {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  /* Connection Ports */
+  .port {
+    position: absolute;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid #94a3b8;
+    transform: translateY(-50%);
+    pointer-events: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .port-in { left: -6px; }
+  .port-out { right: -6px; }
+  .node-card.selected .port,
+  .node-card.related .port,
+  .node-card:hover .port {
+    border-color: var(--blue);
+    background: var(--blue-bg);
+  }
+
+  /* Inspector Drawer */
+  .inspector {
+    width: 370px;
+    background: var(--surface);
+    border-left: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    z-index: 20;
+    flex-shrink: 0;
+  }
+  .insp-head {
+    padding: 16px 18px 14px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .insp-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .insp-title {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .insp-sub {
+    font-size: 12.5px;
+    color: var(--text-sub);
+    margin-top: 3px;
+    line-height: 1.45;
+  }
+  .insp-close {
+    border: none;
+    background: transparent;
+    font-size: 18px;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+  .insp-close:hover { background: var(--surface-sub); color: var(--text); }
+
+  .insp-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .insp-section-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .insp-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .insp-list li {
+    font-size: 12.5px;
+    color: var(--text);
+    line-height: 1.5;
+    padding-left: 12px;
+    position: relative;
+  }
+  .insp-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--blue);
+  }
+
+  .io-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .io-box {
+    background: var(--surface-sub);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+  .io-box-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .rel-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .rel-chip {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .rel-chip:hover { border-color: var(--blue); color: var(--blue-dark); background: var(--blue-bg); }
+  .rel-empty { font-size: 11.5px; color: var(--text-muted); }
+
+  .file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .file-item {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--text-sub);
+    background: var(--surface-sub);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 6px 9px;
+    word-break: break-all;
+  }
+
+  .metric-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .metric-card {
+    background: var(--surface-sub);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+  .metric-val {
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .metric-lbl {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* Bottom Floating Hint */
+  .canvas-hud {
+    position: absolute;
+    left: 16px;
+    bottom: 14px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 7px 12px;
+    font-size: 11.5px;
+    color: var(--text-sub);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    backdrop-filter: blur(6px);
+    z-index: 15;
+  }
+  .canvas-hud b { color: var(--text); font-weight: 700; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">NC</div>
+      <div>
+        <div class="brand-title">NC 실습실 · 시스템 워크플로우</div>
+      </div>
+      <span class="brand-sub">SKT160LC · F400 · 22 Nodes · 32 Edges</span>
+    </div>
+
+    <div class="filter-bar" id="filter-bar">
+      <button class="chip active" data-zone="all">전체 (22)</button>
+      <button class="chip" data-zone="data">원천 데이터 (4)</button>
+      <button class="chip" data-zone="spec">규격·설계 (5)</button>
+      <button class="chip" data-zone="core">연산 커널 (5)</button>
+      <button class="chip" data-zone="ui">교육·3D UI (5)</button>
+      <button class="chip" data-zone="verify">검증·배포 (3)</button>
+    </div>
+
+    <div class="toolbar">
+      <button class="tool-btn" id="btn-zoom-out" title="축소">−</button>
+      <span class="zoom-readout" id="zoom-readout">85%</span>
+      <button class="tool-btn" id="btn-zoom-in" title="확대">+</button>
+      <button class="tool-btn" id="btn-fit" title="화면 맞춤">맞춤</button>
+      <a class="tool-btn" href="presentation.html">발표 PPT</a>
+      <a class="tool-btn" href="../../dist/index.html">실습실 열기</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="flow-viewport" id="viewport">
+      <div class="flow-board" id="board">
+        <div id="zones-layer"></div>
+        <svg class="edges-svg" id="edges-svg" viewBox="0 0 1980 980">
+          <defs>
+            <marker id="arrow-default" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#b0b8c1" />
+            </marker>
+            <marker id="arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#3182f6" />
+            </marker>
+          </defs>
+          <g id="edges-group"></g>
+        </svg>
+        <div id="nodes-layer"></div>
+      </div>
+
+      <div class="canvas-hud">
+        <span><b>드래그</b> 캔버스 이동</span>
+        <span><b>휠</b> 확대/축소</span>
+        <span><b>노드 클릭</b> 입출력 관계 추적</span>
+        <span><b>Esc</b> 선택 해제</span>
+      </div>
+    </section>
+
+    <aside class="inspector" id="inspector">
+      <div class="insp-head">
+        <div>
+          <div class="insp-badges" id="insp-badges"></div>
+          <div class="insp-title" id="insp-title">시스템 개요</div>
+          <div class="insp-sub" id="insp-sub">노드를 클릭하면 선행 입력, 후행 산출물, 핵심 로직 및 소스 파일 경로를 확인합니다.</div>
+        </div>
+        <button class="insp-close" id="insp-reset" title="개요로 돌아가기">&times;</button>
+      </div>
+      <div class="insp-body" id="insp-body"></div>
+    </aside>
+  </main>
+
+<script>
+const ZONES = [
+  { id: 'data',   title: '01 원천 데이터 · 근거', color: '#475569', x: 32,   w: 344 },
+  { id: 'spec',   title: '02 규격 · 아키텍처 고정', color: '#6366f1', x: 416,  w: 344 },
+  { id: 'core',   title: '03 단일 NC 연산 커널', color: '#3182f6', x: 800,  w: 344 },
+  { id: 'ui',     title: '04 교육 엔진 · 3D UI', color: '#d97706', x: 1184, w: 344 },
+  { id: 'verify', title: '05 회귀 검증 · 오프라인 배포', color: '#059669', x: 1568, w: 344 }
+];
+
+const NODES = [
+  // Zone 1: Data
+  {
+    id: 'src-pdf', zone: 'data', code: 'SRC-01', x: 56, y: 88,
+    title: '시험정리 PDF (실기 16p)',
+    desc: '컴퓨터응용가공산업기사 선반·MCT 셋업 및 보정 절차 원본',
+    tag: '컴퓨터응용가공산업기사-시험정리.pdf',
+    status: '확보',
+    details: [
+      'CNC 선반: 기계원점(X→Z) · 단면/외경 시삭 · MPG 0.5mm 터치 · WORK SHIFT · T01/03/05/07 보정',
+      '3축 MCT: T05 아큐센터/하이트프리세터 G54 · T01~T04 길이(H)/직경(D) 보정 · 10mm 게이지 블록',
+      '실기 위험요소: 보정 누락·부호 오류·척/바이스 간섭·G00 급속 진입 시나리오 기준'
+    ],
+    files: ['raw/컴퓨터응용가공산업기사-시험정리.pdf']
+  },
+  {
+    id: 'src-forgeax', zone: 'data', code: 'SRC-02', x: 56, y: 266,
+    title: 'ForgeAX 정본 (origin/main)',
+    desc: 'emptymoly/pentestmage 단일 커널 규격 · 장비 제원 대조',
+    tag: 'github: emptymoly/pentestmage',
+    status: '대조 완료',
+    details: [
+      '단일 NC 커널 + 장비 프로파일 JSON 교체 아키텍처 원칙 계승',
+      'F400(X762/Y410/Z510, BT40, 24T) · SKT160LC(X165/Z530, 10"척) 실장비 제원 교차 검증',
+      'window.machine API 동기화 및 체결부 0.00mm 밀착 규칙 참조'
+    ],
+    files: ['emptymoly/pentestmage (read-only reference)']
+  },
+  {
+    id: 'src-qnet', zone: 'data', code: 'SRC-03', x: 56, y: 444,
+    title: 'Q-Net 공개문제 · 도면 (90종)',
+    desc: '선반 45종 + MCT 45종 국가기술자격 실기 공개도면',
+    tag: 'raw/qnet-lathe · raw/qnet-mct',
+    status: '정리 완료',
+    details: [
+      '선반: Ø50×100 원통 소재 기반 외경 단차·테이퍼·R·홈(4mm)·나사 가공 규격',
+      'MCT: 70×70×28(75×75×50) 각재 기반 외곽·포켓·센터드릴·드릴·탭 가공 규격',
+      '중복 ZIP 아카이브 제거 후 도면 PDF 정본만 유지'
+    ],
+    files: ['raw/qnet-lathe/', 'raw/qnet-mct/']
+  },
+  {
+    id: 'src-stitch', zone: 'data', code: 'SRC-04', x: 56, y: 622,
+    title: 'Stitch UI 시안 · 디자인 프롬프트',
+    desc: '라이트 엔지니어링 톤 UI 구조 및 FANUC 조작반 배치 기준',
+    tag: 'docs/nc/design-prompt.md',
+    status: '반영',
+    details: [
+      'Google Stitch 입력용 구조화 디자인 프롬프트 작성 및 시안 도출',
+      '라이트 엔지니어링 팔레트(#f8fafc/#ffffff/#0f172a/#2563eb) 고정',
+      'FANUC 0i-TF/MF 조작반 키패드·CRT·MPG 다이얼 배치 기준 정립'
+    ],
+    files: ['docs/nc/design-prompt.md', 'docs/presentation/design-guide.html']
+  },
+
+  // Zone 2: Spec
+  {
+    id: 'doc-req', zone: 'spec', code: 'DOC-01', x: 440, y: 88,
+    title: 'requirements.md',
+    desc: 'SKT160LC · F400 기능 요구사항 및 자동 검증 합격 기준',
+    tag: 'docs/nc/requirements.md',
+    status: '고정',
+    details: [
+      '대상 장비 2종 고정: Hyundai WIA SKT160LC(선반) · Hyundai WIA F400(3축 MCT)',
+      '임의 소재 치수 입력 + 선반 L/D 비(3 미만/3~6/6 초과) 자동 경고 규칙',
+      '합격 기준: 오버트래블 100%, 충돌 10종 100%, 치수 오차 ≤ 0.001mm'
+    ],
+    files: ['docs/nc/requirements.md']
+  },
+  {
+    id: 'doc-arch', zone: 'spec', code: 'DOC-02', x: 440, y: 248,
+    title: 'architecture.md',
+    desc: '단일 커널 경계 · 7단계 NC 처리 파이프라인 정의',
+    tag: 'docs/nc/architecture.md',
+    status: '고정',
+    details: [
+      'UI와 연산 완전 분리: packages/nc-core 순수 JS 코어 vs packages/nc-ui 뷰어',
+      '7단계 파이프라인: 파싱 → 모달/사이클 전개 → 기구학 → 오버트래블 → 충돌 → 0.001mm 측정 → 3D 동기화',
+      '서버 의존성 없는 단일 오프라인 HTML(file://) 실행 목표 명시'
+    ],
+    files: ['docs/nc/architecture.md']
+  },
+  {
+    id: 'doc-design', zone: 'spec', code: 'DOC-03', x: 440, y: 408,
+    title: 'DESIGN.md',
+    desc: '교육 중심 UI/UX 토큰 · 타이포그래피 · 조작반 레이아웃',
+    tag: 'docs/nc/DESIGN.md',
+    status: '고정',
+    details: [
+      'tabular-nums + monospace 수치 표기, 다크 네온/글로우 및 불필요한 위젯 금지',
+      '실습 3D 뷰포트 최대화 + 우측 FANUC 조작반 + 하단 단계별 실습 가이드 구조',
+      '개념 이해 → 직접 조작 → 확인 문제 3단 교육 동선 정의'
+    ],
+    files: ['docs/nc/DESIGN.md', 'styles/tokens.css']
+  },
+  {
+    id: 'doc-policy', zone: 'spec', code: 'DOC-04', x: 440, y: 568,
+    title: 'vendor-policy.md',
+    desc: 'MIT · Apache 2.0 · BSD 허용 / GPL · LGPL 복사 금지 정책',
+    tag: 'docs/nc/vendor-policy.md',
+    status: '고정',
+    details: [
+      '허용 라이선스: Three.js(MIT), esbuild(MIT) 등 퍼미시브 오픈소스만 사용',
+      'GPL/LGPL/AGPL(LinuxCNC, CAMotics, grbl) 코드 복사 원천 차단',
+      '오프라인 단일 번들 배포 시 외부 CDN 의존성 0건 유지'
+    ],
+    files: ['docs/nc/vendor-policy.md']
+  },
+  {
+    id: 'doc-feat', zone: 'spec', code: 'DOC-05', x: 440, y: 728,
+    title: 'features.json',
+    desc: 'CORE · LATHE · MCT · UI 기능 추적 및 합격 상태 매트릭스',
+    tag: 'docs/nc/features.json',
+    status: '동기화',
+    details: [
+      '영역별 기능 ID, 우선순위(P0~P2), 선행 의존성, 검증 기준을 JSON으로 관리',
+      '회귀 테스트 결과와 연동하여 전 기능 완료 상태 추적'
+    ],
+    files: ['docs/nc/features.json']
+  },
+
+  // Zone 3: Core
+  {
+    id: 'core-prof', zone: 'core', code: 'CORE-01', x: 824, y: 88,
+    title: '장비 프로파일 JSON',
+    desc: 'SKT160LC · F400 축 행정 · 주축 · 척/바이스 · 공구 제원',
+    tag: 'packages/nc-core/profiles/',
+    status: '완료',
+    details: [
+      'wia-skt160lc.json: X165/Z530, 4500rpm, 10"척, T01/03/05/07(홈바이트 4mm 척측 기준)',
+      'wia-f400.json: X762/Y410/Z510, 12000rpm, BT40 24T ATC, T01~T05, 50mm 프리세터',
+      '단일 엔진에서 프로파일 JSON 교체만으로 선반↔MCT 즉시 전환'
+    ],
+    files: ['packages/nc-core/profiles/wia-skt160lc.json', 'packages/nc-core/profiles/wia-f400.json', 'packages/nc-core/profiles/index.js']
+  },
+  {
+    id: 'core-parse', zone: 'core', code: 'CORE-02', x: 824, y: 248,
+    title: 'FANUC 파서 · 사이클 전개',
+    desc: '0i-TF / 0i-MF 토크나이저 · 모달 상태 · 고정 사이클 전개',
+    tag: 'packages/nc-core/parser/',
+    status: '완료',
+    details: [
+      '모달 상태 머신: G00~G03, G17~G19, G90/G91, G96/G97, G50, G54~G59, G40~G43/G49',
+      '선반 고정 사이클: G71/G70(황·정삭), G76(나사), G96 주속 일정(G50 클램프)',
+      'MCT 고정 사이클: G81(드릴), G83(펙 드릴), G84+M29(리지드 태핑)'
+    ],
+    files: ['packages/nc-core/parser/tokenizer.js', 'packages/nc-core/parser/fanuc-parser.js']
+  },
+  {
+    id: 'core-kin', zone: 'core', code: 'CORE-03', x: 824, y: 408,
+    title: '기구학 · 오버트래블 검사',
+    desc: '강체 기구학 체인 계산 및 전 구간 소프트 리미트 즉시 정지',
+    tag: 'packages/nc-core/kinematics/',
+    status: '완료',
+    details: [
+      '선반: Spindle→Chuck→Jaws→Stock vs Carriage→Turret→Holder→Insert',
+      'MCT: Saddle→Table→Vise→Stock vs Column→SpindleHead→BT40→Tool',
+      '축 리미트 초과 블록 번호와 초과량(mm)을 100% 탐지(20/20 통과)'
+    ],
+    files: ['packages/nc-core/kinematics/kinematics.js']
+  },
+  {
+    id: 'core-col', zone: 'core', code: 'CORE-04', x: 824, y: 568,
+    title: '연속 충돌 판정 (HAZ-01~10)',
+    desc: 'G00 급속 충돌 · 척/바이스 간섭 · 보정 누락 사고 차단',
+    tag: 'packages/nc-core/collision/',
+    status: '완료',
+    details: [
+      '10종 위험 시나리오 전수 탐지: 척·조, 터렛↔심압대, 홀더↔바이스, G00 소재 급속 진입',
+      '선반 OFFSET 누락 · MCT G43 H 보정 누락 시 충돌 즉시 정지 및 블록 기록',
+      '선반 돌출비 L/D 자동 경고(3~6 심압대, 6 초과 방진구) 및 잔여 소재 추적'
+    ],
+    files: ['packages/nc-core/collision/collision.js']
+  },
+  {
+    id: 'core-met', zone: 'core', code: 'CORE-05', x: 824, y: 728,
+    title: '0.001mm 해석 측정 커널',
+    desc: '렌더 메시와 분리된 정밀 단면/깊이 연산 및 사이클 타임',
+    tag: 'packages/nc-core/metrology/',
+    status: '완료',
+    details: [
+      '선반: 2D 축대칭 해석 단면으로 외경·단차·R·홈 폭/깊이 0.001mm 이내 계산',
+      'MCT: 외곽·포켓·드릴/탭 깊이 0.001mm 단위 산출(오차 0.000mm 검증)',
+      'upToSegIdx 증분 연산으로 실시간 절삭 단계별 치수 동기화'
+    ],
+    files: ['packages/nc-core/metrology/metrology.js', 'packages/nc-core/index.js']
+  },
+
+  // Zone 4: UI & Education
+  {
+    id: 'ui-lessons', zone: 'ui', code: 'EDU-01', x: 1208, y: 88,
+    title: '실기 커리큘럼 엔진',
+    desc: '개념 이해 → 직접 조작 → 확인 문제 3단 교육 시퀀스',
+    tag: 'packages/nc-ui/lessons.js',
+    status: '완료',
+    details: [
+      '시험정리 PDF 기반 선반/MCT 실기 전 과정 단계별 레슨 구성',
+      '보정 누락·G코드 오류 시 위험 체험 및 원인 해설 인터랙션 내장',
+      '자동 시연(현재 단계 실행)과 직접 조작(조작반 입력) 병행 지원'
+    ],
+    files: ['packages/nc-ui/lessons.js', 'packages/nc-lathe/lathe-setup.js', 'packages/nc-mct/mct-setup.js']
+  },
+  {
+    id: 'ui-machine', zone: 'ui', code: 'EDU-02', x: 1208, y: 248,
+    title: '가상 장비 상태 머신',
+    desc: '좌표계(기계/상대/절대) · 오프셋 · 주축 · 공구 상태 관리',
+    tag: 'packages/nc-ui/machine.js',
+    status: '완료',
+    details: [
+      'REF/JOG/HANDLE/MDI/AUTO/EDIT 모드 전이 및 인터록 검증',
+      '선반 U/W ORIGIN · WORK SHIFT · GEOM/WEAR 오프셋 상태 유지',
+      'MCT G54 측정 · H/D 보정 · 10mm 게이지 블록 통과 검증 로직'
+    ],
+    files: ['packages/nc-ui/machine.js']
+  },
+  {
+    id: 'ui-panel', zone: 'ui', code: 'EDU-03', x: 1208, y: 408,
+    title: 'FANUC 0i 조작반 · MPG',
+    desc: '실제 장비 배치 기반 CRT · 키패드 · MPG 핸들 · E-STOP',
+    tag: 'packages/nc-ui/panel.js',
+    status: '완료',
+    details: [
+      'POS / PROG / OFS·SET CRT 화면 전환 및 소프트키 입력',
+      'HANDLE 배율(×1 / ×10 / ×100) 및 축 선택(X/Y/Z) 다이얼 조작',
+      'CYCLE START / FEED HOLD / SINGLE BLOCK / E-STOP 즉시 반응'
+    ],
+    files: ['packages/nc-ui/panel.js', 'styles/workbench.css']
+  },
+  {
+    id: 'ui-cut', zone: 'ui', code: 'EDU-04', x: 1208, y: 568,
+    title: '실시간 절삭 모델',
+    desc: '선반 프로파일 깎임 · MCT 포켓/홀 제거 형상 연산',
+    tag: 'packages/nc-ui/sim/cut-models.js',
+    status: '완료',
+    details: [
+      '공구 이동 경로에 따라 선반 원통 단면 반경 배열 실시간 갱신',
+      'MCT 페이스컷·외곽·포켓·센터드릴·드릴·탭 절삭 형상 생성',
+      '보정 오류 시 과절삭/충돌 지점 시각적 하이라이트'
+    ],
+    files: ['packages/nc-ui/sim/cut-models.js']
+  },
+  {
+    id: 'ui-3d', zone: 'ui', code: 'EDU-05', x: 1208, y: 728,
+    title: 'Three.js 3D 뷰포트',
+    desc: 'SKT160LC · F400 3D 기구부 · 공구별 모델 · 단면 크리즈 보정',
+    tag: 'packages/nc-ui/viewport-3d.js',
+    status: '완료',
+    details: [
+      '선반 3조 척·터렛·공구(CNMG/DNMG/홈/나사)·소재, MCT 바이스·BT40·아큐센터·프리세터·10mm 게이지',
+      'LatheGeometry 단면 코너 정점 분리로 원통 단면 평면 음영 100% 보정',
+      '공구 이동·스핀들 회전·절삭 칩 연출 및 직교/원근 카메라 전환'
+    ],
+    files: ['packages/nc-ui/viewport-3d.js', 'packages/nc-ui/main.js']
+  },
+
+  // Zone 5: Verify & Dist
+  {
+    id: 'ver-test', zone: 'verify', code: 'QA-01', x: 1592, y: 170,
+    title: '자동 회귀 테스트 (5스위트)',
+    desc: '오버트래블 20종 · 충돌 10종 · 0.001mm · 셋업 전이 10/10 PASS',
+    tag: 'node --test tests/nc/*.test.js',
+    status: '10/10 PASS',
+    details: [
+      'overtravel.test.js: 선반·MCT NC 20종 축 리미트 초과 100% 탐지',
+      'collision.test.js: 의도적 충돌 시나리오 10종(HAZ-01~10) 전수 검출',
+      'metrology.test.js: G-code 이론치 대비 최대 오차 0.000mm (기준 ≤ 0.001mm)',
+      'setup-flow.test.js & nc-core.test.js: 셋업 절차 및 전 파일 node --check 0오류'
+    ],
+    files: ['tests/nc/overtravel.test.js', 'tests/nc/collision.test.js', 'tests/nc/metrology.test.js', 'tests/nc/setup-flow.test.js', 'tests/nc/nc-core.test.js', 'docs/nc/test-report.md']
+  },
+  {
+    id: 'ver-build', zone: 'verify', code: 'BLD-01', x: 1592, y: 390,
+    title: '단일 HTML 번들러',
+    desc: 'esbuild로 Three.js · nc-core · nc-ui · CSS 인라인 패키징',
+    tag: 'scripts/build-singlefile.mjs',
+    status: '완료',
+    details: [
+      '외부 CDN·로컬 HTTP 서버 없이 file:// 더블클릭 즉시 실행 가능하도록 번들링',
+      '전 JS 모듈 및 스타일시트 단일 HTML 인라인 주입',
+      'npm.cmd run build 1회 실행으로 dist/index.html 재생성'
+    ],
+    files: ['scripts/build-singlefile.mjs', 'package.json']
+  },
+  {
+    id: 'ver-dist', zone: 'verify', code: 'OUT-01', x: 1592, y: 610,
+    title: '오프라인 배포본 (dist/index.html)',
+    desc: '1,508 KB 무서버 단일 파일 · start.cmd 오프라인 런처',
+    tag: 'dist/index.html · start.cmd',
+    status: '배포 준비',
+    details: [
+      '서버 프로세스 의존성 0%, 인터넷 연결 없이 Windows/브라우저 단독 실행',
+      'start.cmd로 실습실 · 워크플로우 · 발표 PPT · 디자인 가이드 원클릭 실행',
+      'docs/nc/walkthrough.md에 최종 실행 경로 및 시나리오 가이드 수록'
+    ],
+    files: ['dist/index.html', 'start.cmd', 'docs/nc/walkthrough.md']
+  }
+];
+
+const EDGES = [
+  // Data -> Spec
+  ['src-pdf', 'doc-req'],
+  ['src-pdf', 'doc-design'],
+  ['src-forgeax', 'doc-req'],
+  ['src-forgeax', 'doc-arch'],
+  ['src-forgeax', 'doc-policy'],
+  ['src-qnet', 'doc-req'],
+  ['src-stitch', 'doc-design'],
+  ['doc-req', 'doc-feat'],
+  ['doc-arch', 'doc-feat'],
+
+  // Spec -> Core
+  ['doc-req', 'core-prof'],
+  ['doc-req', 'core-col'],
+  ['doc-arch', 'core-parse'],
+  ['doc-arch', 'core-kin'],
+  ['doc-arch', 'core-met'],
+  ['doc-policy', 'ver-build'],
+
+  // Core internal & Core -> UI
+  ['core-prof', 'core-kin'],
+  ['core-prof', 'ui-machine'],
+  ['core-parse', 'core-kin'],
+  ['core-parse', 'core-met'],
+  ['core-kin', 'core-col'],
+  ['core-col', 'ui-machine'],
+  ['core-met', 'ui-cut'],
+
+  // Spec/Data -> UI
+  ['doc-design', 'ui-panel'],
+  ['doc-design', 'ui-3d'],
+  ['src-pdf', 'ui-lessons'],
+
+  // UI internal
+  ['ui-lessons', 'ui-machine'],
+  ['ui-machine', 'ui-panel'],
+  ['ui-machine', 'ui-cut'],
+  ['ui-cut', 'ui-3d'],
+
+  // Core/UI -> Verify & Dist
+  ['core-col', 'ver-test'],
+  ['core-met', 'ver-test'],
+  ['ui-lessons', 'ver-test'],
+  ['ui-3d', 'ver-build'],
+  ['ver-test', 'ver-dist'],
+  ['ver-build', 'ver-dist']
+];
+
+const NODE_MAP = Object.fromEntries(NODES.map(n => [n.id, n]));
+const CARD_W = 296;
+const CARD_H = 128;
+
+// Build adjacency
+const OUTGOING = {};
+const INCOMING = {};
+NODES.forEach(n => { OUTGOING[n.id] = []; INCOMING[n.id] = []; });
+EDGES.forEach(([from, to]) => {
+  if (OUTGOING[from] && INCOMING[to]) {
+    OUTGOING[from].push(to);
+    INCOMING[to].push(from);
+  }
+});
+
+// State
+let scale = 0.82;
+let panX = 24;
+let panY = 18;
+let selectedId = null;
+let activeZone = 'all';
+
+const viewport = document.getElementById('viewport');
+const board = document.getElementById('board');
+const zonesLayer = document.getElementById('zones-layer');
+const nodesLayer = document.getElementById('nodes-layer');
+const edgesGroup = document.getElementById('edges-group');
+const zoomReadout = document.getElementById('zoom-readout');
+
+function applyTransform() {
+  board.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+  zoomReadout.textContent = Math.round(scale * 100) + '%';
+}
+
+function fitToView() {
+  const vw = viewport.clientWidth;
+  const vh = viewport.clientHeight;
+  const bw = 1960;
+  const bh = 930;
+  scale = Math.min((vw - 40) / bw, (vh - 40) / bh, 1.0);
+  scale = Math.max(0.45, scale);
+  panX = Math.max(16, (vw - bw * scale) / 2);
+  panY = Math.max(12, (vh - bh * scale) / 2);
+  applyTransform();
+}
+
+function renderZones() {
+  zonesLayer.innerHTML = ZONES.map(z => {
+    const count = NODES.filter(n => n.zone === z.id).length;
+    return `
+      <div class="zone-col" style="left:${z.x}px;width:${z.w}px;">
+        <div class="zone-header">
+          <div class="zone-title"><span class="zone-dot" style="background:${z.color}"></span>${z.title}</div>
+          <span class="zone-count">${count}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderNodes() {
+  nodesLayer.innerHTML = NODES.map(n => {
+    const inCnt = INCOMING[n.id].length;
+    const outCnt = OUTGOING[n.id].length;
+    return `
+      <article class="node-card" data-id="${n.id}" data-zone="${n.zone}" style="left:${n.x}px;top:${n.y}px;">
+        ${inCnt > 0 ? '<span class="port port-in"></span>' : ''}
+        ${outCnt > 0 ? '<span class="port port-out"></span>' : ''}
+        <div class="node-top">
+          <span class="node-code">${n.code}</span>
+          <span class="node-status">${n.status}</span>
+        </div>
+        <div class="node-title">${n.title}</div>
+        <div class="node-desc">${n.desc}</div>
+        <div class="node-foot">
+          <span class="node-tag">${n.tag}</span>
+          <span class="node-rel-cnt">${inCnt}→${outCnt}</span>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  nodesLayer.querySelectorAll('.node-card').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selectNode(el.dataset.id);
+    });
+  });
+}
+
+function renderEdges() {
+  edgesGroup.innerHTML = '';
+  EDGES.forEach(([fromId, toId]) => {
+    const a = NODE_MAP[fromId];
+    const b = NODE_MAP[toId];
+    if (!a || !b) return;
+    const x1 = a.x + CARD_W;
+    const y1 = a.y + CARD_H / 2;
+    const x2 = b.x;
+    const y2 = b.y + CARD_H / 2;
+    let d;
+    if (Math.abs(a.x - b.x) < 10) {
+      // Same column vertical curve on right margin
+      const rx = a.x + CARD_W + 24;
+      d = `M ${x1} ${y1} C ${rx} ${y1}, ${rx} ${y2}, ${x1} ${y2}`;
+    } else {
+      const dx = Math.max(48, Math.abs(x2 - x1) * 0.45);
+      d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+    }
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('class', 'edge-path');
+    path.setAttribute('data-from', fromId);
+    path.setAttribute('data-to', toId);
+    path.setAttribute('marker-end', 'url(#arrow-default)');
+    edgesGroup.appendChild(path);
+  });
+}
+
+function getReachable(startId, adj) {
+  const visited = new Set();
+  const stack = [...(adj[startId] || [])];
+  while (stack.length) {
+    const cur = stack.pop();
+    if (!visited.has(cur)) {
+      visited.add(cur);
+      (adj[cur] || []).forEach(nxt => stack.push(nxt));
+    }
+  }
+  return visited;
+}
+
+function updateHighlights() {
+  const cards = nodesLayer.querySelectorAll('.node-card');
+  const paths = edgesGroup.querySelectorAll('.edge-path');
+
+  if (selectedId) {
+    const up = getReachable(selectedId, INCOMING);
+    const down = getReachable(selectedId, OUTGOING);
+    const related = new Set([selectedId, ...up, ...down]);
+
+    cards.forEach(c => {
+      const id = c.dataset.id;
+      c.classList.toggle('selected', id === selectedId);
+      c.classList.toggle('related', id !== selectedId && related.has(id));
+      c.classList.toggle('dimmed', !related.has(id));
+    });
+
+    paths.forEach(p => {
+      const f = p.getAttribute('data-from');
+      const t = p.getAttribute('data-to');
+      const isUpEdge = (up.has(f) || f === selectedId) && (up.has(t) || t === selectedId) && f !== selectedId;
+      const isDownEdge = (down.has(f) || f === selectedId) && (down.has(t) || t === selectedId) && t !== selectedId;
+      const onChain = isUpEdge || isDownEdge;
+      p.classList.toggle('active', onChain);
+      p.classList.toggle('dimmed', !onChain);
+      p.setAttribute('marker-end', onChain ? 'url(#arrow-active)' : 'url(#arrow-default)');
+    });
+    return;
+  }
+
+  cards.forEach(c => {
+    c.classList.remove('selected', 'related');
+    const match = activeZone === 'all' || c.dataset.zone === activeZone;
+    c.classList.toggle('dimmed', !match);
+  });
+
+  paths.forEach(p => {
+    p.classList.remove('active');
+    p.setAttribute('marker-end', 'url(#arrow-default)');
+    if (activeZone === 'all') {
+      p.classList.remove('dimmed');
+    } else {
+      const f = NODE_MAP[p.getAttribute('data-from')];
+      const t = NODE_MAP[p.getAttribute('data-to')];
+      const match = (f && f.zone === activeZone) || (t && t.zone === activeZone);
+      p.classList.toggle('dimmed', !match);
+    }
+  });
+}
+
+function renderOverviewInspector() {
+  document.getElementById('insp-badges').innerHTML = `<span class="node-code">OVERVIEW</span><span class="node-status">10/10 PASS</span>`;
+  document.getElementById('insp-title').textContent = 'NC 실습실 시스템 아키텍처';
+  document.getElementById('insp-sub').textContent = '원천 실기 자료에서 단일 연산 커널·3D 교육 UI·오프라인 배포본까지의 전체 데이터 및 의존성 흐름입니다.';
+  document.getElementById('insp-body').innerHTML = `
+    <div class="metric-grid">
+      <div class="metric-card"><div class="metric-val">2종</div><div class="metric-lbl">SKT160LC · F400</div></div>
+      <div class="metric-card"><div class="metric-val">10/10</div><div class="metric-lbl">회귀 테스트 통과</div></div>
+      <div class="metric-card"><div class="metric-val">0.000mm</div><div class="metric-lbl">이론치 대비 측정 오차</div></div>
+      <div class="metric-card"><div class="metric-val">1,508 KB</div><div class="metric-lbl">단일 오프라인 HTML</div></div>
+    </div>
+    <div>
+      <div class="insp-section-label">5단계 데이터 파이프라인</div>
+      <ul class="insp-list">
+        <li><b>01 원천 데이터</b>: 시험정리 PDF(16p), ForgeAX 정본, Q-Net 도면 90종, Stitch UI 시안</li>
+        <li><b>02 규격 고정</b>: requirements, architecture, DESIGN, vendor-policy, features.json</li>
+        <li><b>03 단일 커널</b>: 프로파일 JSON 교체형 파서·기구학·충돌 10종·0.001mm 측정</li>
+        <li><b>04 교육·3D</b>: 개념→조작→문제 3단 학습, FANUC 조작반, Three.js 실시간 절삭</li>
+        <li><b>05 검증·배포</b>: 5개 자동 회귀 스위트 검증 후 서버 없는 dist/index.html 빌드</li>
+      </ul>
+    </div>
+    <div>
+      <div class="insp-section-label">핵심 실행 파일</div>
+      <div class="file-list">
+        <div class="file-item">dist/index.html</div>
+        <div class="file-item">start.cmd</div>
+        <div class="file-item">docs/presentation/presentation.html</div>
+        <div class="file-item">docs/presentation/design-guide.html</div>
+      </div>
+    </div>
+  `;
+}
+
+function selectNode(id) {
+  selectedId = id;
+  updateHighlights();
+  const n = NODE_MAP[id];
+  if (!n) { renderOverviewInspector(); return; }
+
+  const zone = ZONES.find(z => z.id === n.zone);
+  const ins = INCOMING[id] || [];
+  const outs = OUTGOING[id] || [];
+
+  document.getElementById('insp-badges').innerHTML = `
+    <span class="node-code">${n.code}</span>
+    <span class="node-status">${n.status}</span>
+  `;
+  document.getElementById('insp-title').textContent = n.title;
+  document.getElementById('insp-sub').textContent = n.desc;
+
+  const makeChips = (ids) => ids.length
+    ? ids.map(cid => `<button class="rel-chip" data-jump="${cid}">${NODE_MAP[cid].code} ${NODE_MAP[cid].title}</button>`).join('')
+    : '<span class="rel-empty">없음 (시작/종단 노드)</span>';
+
+  document.getElementById('insp-body').innerHTML = `
+    <div>
+      <div class="insp-section-label">영역</div>
+      <div class="file-item">${zone ? zone.title : n.zone}</div>
+    </div>
+    <div>
+      <div class="insp-section-label">입출력 연결 관계</div>
+      <div class="io-grid">
+        <div class="io-box">
+          <div class="io-box-title">선행 입력 (${ins.length})</div>
+          <div class="rel-chips">${makeChips(ins)}</div>
+        </div>
+        <div class="io-box">
+          <div class="io-box-title">후행 출력 (${outs.length})</div>
+          <div class="rel-chips">${makeChips(outs)}</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="insp-section-label">핵심 역할 및 기능</div>
+      <ul class="insp-list">
+        ${n.details.map(d => `<li>${d}</li>`).join('')}
+      </ul>
+    </div>
+    <div>
+      <div class="insp-section-label">관련 파일 경로</div>
+      <div class="file-list">
+        ${n.files.map(f => `<div class="file-item">${f}</div>`).join('')}
+      </div>
+    </div>
+  `;
+
+  document.querySelectorAll('[data-jump]').forEach(btn => {
+    btn.addEventListener('click', () => selectNode(btn.dataset.jump));
+  });
+}
+
+// Pan & Zoom
+let dragging = false;
+let dragStartX = 0;
+let dragStartY = 0;
+
+viewport.addEventListener('mousedown', (e) => {
+  if (e.target.closest('.node-card')) return;
+  dragging = true;
+  dragStartX = e.clientX - panX;
+  dragStartY = e.clientY - panY;
+  viewport.classList.add('dragging');
+});
+window.addEventListener('mousemove', (e) => {
+  if (!dragging) return;
+  panX = e.clientX - dragStartX;
+  panY = e.clientY - dragStartY;
+  applyTransform();
+});
+window.addEventListener('mouseup', () => {
+  dragging = false;
+  viewport.classList.remove('dragging');
+});
+
+viewport.addEventListener('click', (e) => {
+  if (!e.target.closest('.node-card') && selectedId) {
+    selectedId = null;
+    updateHighlights();
+    renderOverviewInspector();
+  }
+});
+
+viewport.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const rect = viewport.getBoundingClientRect();
+  const mx = e.clientX - rect.left;
+  const my = e.clientY - rect.top;
+  const prevScale = scale;
+  const factor = e.deltaY < 0 ? 1.08 : 0.92;
+  scale = Math.min(1.6, Math.max(0.35, scale * factor));
+  panX = mx - (mx - panX) * (scale / prevScale);
+  panY = my - (my - panY) * (scale / prevScale);
+  applyTransform();
+}, { passive: false });
+
+document.getElementById('btn-zoom-in').addEventListener('click', () => {
+  scale = Math.min(1.6, scale * 1.12);
+  applyTransform();
+});
+document.getElementById('btn-zoom-out').addEventListener('click', () => {
+  scale = Math.max(0.35, scale * 0.88);
+  applyTransform();
+});
+document.getElementById('btn-fit').addEventListener('click', fitToView);
+document.getElementById('insp-reset').addEventListener('click', () => {
+  selectedId = null;
+  updateHighlights();
+  renderOverviewInspector();
+});
+
+document.getElementById('filter-bar').addEventListener('click', (e) => {
+  const btn = e.target.closest('.chip');
+  if (!btn) return;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  activeZone = btn.dataset.zone;
+  selectedId = null;
+  updateHighlights();
+  renderOverviewInspector();
+});
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    selectedId = null;
+    updateHighlights();
+    renderOverviewInspector();
+  }
+});
+window.addEventListener('resize', fitToView);
+
+renderZones();
+renderNodes();
+renderEdges();
+renderOverviewInspector();
+fitToView();
+</script>
+</body>
+</html>

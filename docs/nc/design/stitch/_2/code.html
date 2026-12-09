@@ -1,0 +1,202 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>공구 / 보정 테이블 모달</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-elevated': '#FFFFFF',
+        'on-surface-elevated': '#0F172A',
+        'surface-muted': '#F1F5F9',
+        'on-surface-muted': '#334155',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#EFF6FF',
+        'on-primary-tint': '#1E40AF',
+        'secondary': '#1E3A5F',
+        'on-secondary': '#FFFFFF',
+        'safe': '#059669',
+        'on-safe': '#1C1C1C',
+        'safe-tint': '#ECFDF5',
+        'on-safe-tint': '#065F46',
+        'warning': '#D97706',
+        'on-warning': '#0F172A',
+        'warning-tint': '#FEF3C7',
+        'on-warning-tint': '#78350F',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-tint': '#FEF2F2',
+        'on-danger-tint': '#991B1B',
+        'lcd-surface': '#DBE7D8',
+        'on-lcd-surface': '#0F172A',
+        'lcd-border': '#9FB59B',
+        'lcd-highlight': '#1E3A5F',
+        'on-lcd-highlight': '#DBE7D8',
+        'code-m': '#0F766E',
+        'code-param': '#B45309',
+        'code-comment': '#64748B',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-xl': ['24px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '15px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'tactile-press': '80ms',
+        'panel-switch': '120ms',
+      },
+      transitionDelay: {
+        'tactile-press': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'tactile-press': 'ease-out',
+        'panel-switch': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;family=Radio+Canada+Big:wght@400;500;600&amp;family=Source+Code+Pro:wght@500;600;700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    body { font-family: "Radio Canada Big", "Noto Sans KR", sans-serif; margin: 0; }
+    .font-headline, .font-title { font-family: "Wix Madefor Display", "Noto Sans KR", sans-serif; }
+    .font-mono { font-family: "Source Code Pro", monospace; }
+  </style>
+</head>
+<body class="bg-surface-elevated text-on-surface antialiased">
+  <div role="dialog" aria-labelledby="tool-modal-title" class="w-[420px] bg-surface-elevated border border-outline rounded-md shadow-sm overflow-hidden">
+    <!-- Modal Header -->
+    <header class="px-lg py-md bg-surface border-b border-outline flex items-center justify-between">
+      <div class="flex items-center gap-sm">
+        <span class="material-symbols-outlined text-headline-md text-secondary" aria-hidden="true">build</span>
+        <h2 id="tool-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">공구 / 보정 테이블</h2>
+      </div>
+      <button type="button" aria-label="닫기 (Esc)" class="inline-flex items-center gap-xs px-xs py-xs rounded-sm text-on-surface-muted hover:bg-surface-muted font-mono text-mono-sm">
+        <span>Esc</span>
+        <span class="material-symbols-outlined text-title-sm" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <!-- Modal Body: T01-T05 Tabular Grid -->
+    <div class="p-md space-y-sm">
+      <table class="w-full text-left border-collapse border border-outline font-mono text-mono-sm tabular-nums">
+        <thead class="bg-surface text-secondary border-b border-outline">
+          <tr>
+            <th class="py-xs px-xs border-r border-outline font-label text-label-sm">NO</th>
+            <th class="py-xs px-xs border-r border-outline font-label text-label-sm">공구</th>
+            <th class="py-xs px-xs border-r border-outline font-label text-label-sm text-right">직경</th>
+            <th class="py-xs px-xs border-r border-outline font-label text-label-sm text-right">길이</th>
+            <th class="py-xs px-xs border-r border-outline font-label text-label-sm text-right">H/X/Z</th>
+            <th class="py-xs px-xs font-label text-label-sm text-right">마모</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-outline">
+          <tr class="bg-surface-elevated">
+            <td class="py-xs px-xs border-r border-outline font-bold text-primary">T01</td>
+            <td class="py-xs px-xs border-r border-outline">EM Ø10</td>
+            <td class="py-xs px-xs border-r border-outline text-right">10.00</td>
+            <td class="py-xs px-xs border-r border-outline text-right">75.00</td>
+            <td class="py-xs px-xs border-r border-outline text-right">142.310</td>
+            <td class="py-xs px-xs text-right">0.000</td>
+          </tr>
+          <tr class="bg-danger-tint text-on-danger-tint">
+            <td class="py-xs px-xs border-r border-outline font-bold">T02</td>
+            <td class="py-xs px-xs border-r border-outline">DR Ø8.5</td>
+            <td class="py-xs px-xs border-r border-outline text-right">8.50</td>
+            <td class="py-xs px-xs border-r border-outline text-right">92.00</td>
+            <td class="py-xs px-xs border-r border-outline text-right font-bold">0.000</td>
+            <td class="py-xs px-xs text-right">0.000</td>
+          </tr>
+          <tr class="bg-surface-elevated">
+            <td class="py-xs px-xs border-r border-outline font-bold">T03</td>
+            <td class="py-xs px-xs border-r border-outline">FM Ø50</td>
+            <td class="py-xs px-xs border-r border-outline text-right">50.00</td>
+            <td class="py-xs px-xs border-r border-outline text-right">48.00</td>
+            <td class="py-xs px-xs border-r border-outline text-right">118.450</td>
+            <td class="py-xs px-xs text-right">-0.020</td>
+          </tr>
+          <tr class="bg-surface-elevated">
+            <td class="py-xs px-xs border-r border-outline font-bold">T04</td>
+            <td class="py-xs px-xs border-r border-outline">TAP M10</td>
+            <td class="py-xs px-xs border-r border-outline text-right">10.00</td>
+            <td class="py-xs px-xs border-r border-outline text-right">84.00</td>
+            <td class="py-xs px-xs border-r border-outline text-right">151.120</td>
+            <td class="py-xs px-xs text-right">0.000</td>
+          </tr>
+          <tr class="bg-surface-elevated">
+            <td class="py-xs px-xs border-r border-outline font-bold">T05</td>
+            <td class="py-xs px-xs border-r border-outline">CH 45°</td>
+            <td class="py-xs px-xs border-r border-outline text-right">12.00</td>
+            <td class="py-xs px-xs border-r border-outline text-right">65.00</td>
+            <td class="py-xs px-xs border-r border-outline text-right">132.080</td>
+            <td class="py-xs px-xs text-right">0.010</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Inline Red Status Badge for 0.000 Offset -->
+      <div class="flex items-center justify-between px-sm py-xs rounded-sm bg-danger-tint text-on-danger-tint border border-outline">
+        <div class="flex items-center gap-xs">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">error</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm font-semibold">T02 · 보정 누락 위험 (H = 0.000)</span>
+        </div>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">G43 확인</span>
+      </div>
+    </div>
+
+    <!-- Modal Footer (Keyboard-first: Esc / Enter) -->
+    <footer class="px-lg py-sm bg-surface border-t border-outline flex items-center justify-end gap-xs">
+      <button type="button" class="px-md py-xs rounded-sm bg-surface-elevated text-on-surface border border-outline hover:bg-surface-muted font-label text-label-md">
+        <span data-design-text-token="label-md">취소 (Esc)</span>
+      </button>
+      <button type="button" class="px-md py-xs rounded-sm bg-primary text-on-primary border border-primary hover:opacity-90 font-label text-label-md">
+        <span data-design-text-token="label-md">저장 (Enter)</span>
+      </button>
+    </footer>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,55 @@
+{
+  "id": "wia-skt160lc",
+  "name": "현대위아 SKT160LC",
+  "type": "lathe",
+  "controller": "FANUC 0i-TF",
+  "bedAngleDeg": 45,
+  "axes": ["X", "Z"],
+  "diameterMode": true,
+  "stroke_min_max": {
+    "X": [-165, 0],
+    "Z": [-530, 0]
+  },
+  "machine_zero": { "X": 0, "Z": 0 },
+  "ref_point": { "X": 0, "Z": 0 },
+  "homingOrder": ["X", "Z"],
+  "rapid_rate": { "X": 24000, "Z": 30000 },
+  "g00_interpolation": "non_linear",
+  "max_rpm": 4500,
+  "spindlePowerKw": 11.0,
+  "turret": {
+    "stations": 12,
+    "indexTimeSec": 0.15,
+    "radiusMm": 145
+  },
+  "chuck": {
+    "sizeInch": 10,
+    "outerDiameterMm": 254,
+    "bodyLengthMm": 110,
+    "jawHeightMm": 42,
+    "jawGripDefaultMm": 30
+  },
+  "tailstock": {
+    "enabledByDefault": false,
+    "quillDiameterMm": 75,
+    "safeClearanceZ": 15
+  },
+  "ld_thresholds": {
+    "tailstockWarn": 3.0,
+    "steadyRestWarn": 6.0
+  },
+  "default_stock": {
+    "shape": "cylinder",
+    "d": 50,
+    "l": 100,
+    "gripLength": 30,
+    "material": "AL6061"
+  },
+  "default_tools": {
+    "1": { "name": "외경 황삭 (CNMG R0.8)", "type": "od_rough", "noseR": 0.8, "widthMm": 0, "overhangMm": 32 },
+    "3": { "name": "외경 정삭 (VNMG R0.4)", "type": "od_finish", "noseR": 0.4, "widthMm": 0, "overhangMm": 32 },
+    "5": { "name": "홈 바이트 (폭 4mm · 척쪽 날끝)", "type": "groove", "noseR": 0.2, "widthMm": 4.0, "refSide": "chuck", "overhangMm": 28 },
+    "7": { "name": "나사 바이트 (60°)", "type": "thread", "noseR": 0.1, "widthMm": 0, "overhangMm": 28 }
+  },
+  "moving_groups": ["spindle", "chuckJaws", "tailstock", "quill", "turretIndex", "turretX", "turretZ", "door"]
+}

@@ -1,0 +1,43 @@
+:root {
+  /* 공장 바닥·장비 도장 계열 */
+  --floor: #e3e6e2;
+  --surface: #f6f7f5;
+  --surface-2: #eceeeb;
+  --line: #c8cec9;
+  --line-strong: #a9b1ab;
+  --ink: #1b2226;
+  --ink-2: #4f5a60;
+  --ink-3: #7b858a;
+
+  /* 장비 트림 블루 = 주 강조색 */
+  --wia: #2b5c9b;
+  --wia-ink: #ffffff;
+  --wia-tint: #e3ecf6;
+
+  /* 안전 신호 */
+  --safety: #f2c230;
+  --safety-ink: #2a2200;
+  --alarm: #d92d20;
+  --alarm-tint: #fdecea;
+  --ok: #138a52;
+  --ok-tint: #e5f4ec;
+
+  /* FANUC 조작반 */
+  --bezel: #2c3135;
+  --bezel-2: #3a4045;
+  --bezel-line: #4b5258;
+  --key: #e9ebe8;
+  --key-ink: #1d2327;
+  --key-fn: #c9cec9;
+  --lcd: #cfdcc8;
+  --lcd-ink: #1c2a1c;
+  --lcd-dim: #5f735f;
+  --lcd-sel: #1c2a1c;
+
+  --font: 'Pretendard', 'Pretendard Variable', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
+  --font-lcd: 'D2Coding', 'Cascadia Mono', Consolas, 'Courier New', monospace;
+
+  --r-s: 4px;
+  --r-m: 8px;
+  --r-l: 14px;
+}
