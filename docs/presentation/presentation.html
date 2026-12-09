@@ -324,18 +324,38 @@
     background: #0f172a;
     color: #e2e8f0;
     border-radius: 10px;
-    padding: 16px 20px;
-    font-family: var(--mono);
-    font-size: 11.8px;
-    line-height: 1.52;
-    white-space: pre;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2px;
     overflow: hidden;
   }
+  .t-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 2.5px 6px;
+    border-radius: 4px;
+  }
+  .t-row:nth-child(even) { background: rgba(255, 255, 255, 0.025); }
+  .t-path {
+    font-family: var(--mono);
+    font-size: 11.8px;
+    white-space: pre;
+    color: #f8fafc;
+  }
+  .t-br { color: #475569; }
   .t-dir { color: #60a5fa; font-weight: 700; }
-  .t-file { color: #f8fafc; }
-  .t-note { color: #94a3b8; }
   .t-hi { color: #34d399; font-weight: 700; }
   .t-am { color: #fbbf24; font-weight: 700; }
+  .t-note {
+    font-size: 11.2px;
+    color: #94a3b8;
+    text-align: right;
+    white-space: nowrap;
+  }
 
   .pipe-col {
     display: flex;
@@ -729,27 +749,24 @@
       <div class="s-body">
         <div class="split-main">
           <div class="tree-panel">
-<span class="t-dir">mfg-learning/</span>
-├── <span class="t-hi">start.cmd</span>                       <span class="t-note"># 오프라인 4종 실행 런처</span>
-├── <span class="t-dir">dist/</span>
-│   └── <span class="t-hi">index.html</span>                  <span class="t-note"># 단일 오프라인 번들 (1.5 MB)</span>
-├── <span class="t-dir">packages/</span>
-│   ├── <span class="t-dir">nc-core/</span>                    <span class="t-note"># UI 분리 순수 NC 연산 커널</span>
-│   │   ├── <span class="t-file">profiles/</span>               <span class="t-note"># SKT160LC · F400 JSON</span>
-│   │   ├── <span class="t-file">parser/</span>                 <span class="t-note"># FANUC 0i 토크나이저 · 고정사이클</span>
-│   │   ├── <span class="t-file">kinematics/</span>             <span class="t-note"># 강체 체인 · 오버트래블</span>
-│   │   ├── <span class="t-file">collision/</span>              <span class="t-note"># HAZ-01~10 · L/D 경고</span>
-│   │   └── <span class="t-file">metrology/</span>              <span class="t-note"># 렌더 분리 0.001mm 측정</span>
-│   ├── <span class="t-dir">nc-ui/</span>                      <span class="t-note"># 교육 UX · FANUC 조작반 · Three.js</span>
-│   │   ├── <span class="t-am">lessons.js / machine.js</span> <span class="t-note"># 3단 학습 · 가상 장비 상태머신</span>
-│   │   ├── <span class="t-am">panel.js / main.js</span>      <span class="t-note"># FANUC 조작반 · 접이식 커리큘럼</span>
-│   │   └── <span class="t-am">viewport-3d.js</span>          <span class="t-note"># 3D 모델링 · 실시간 절삭</span>
-│   ├── <span class="t-file">nc-lathe/</span> · <span class="t-file">nc-mct/</span>         <span class="t-note"># 선반 · MCT 셋업 상태머신</span>
-├── <span class="t-dir">tests/nc/</span>                       <span class="t-note"># 회귀 테스트 5종 (10/10 PASS)</span>
-├── <span class="t-dir">scripts/</span><span class="t-file">build-singlefile.mjs</span>    <span class="t-note"># esbuild 단일 HTML 패키저</span>
-└── <span class="t-dir">docs/</span>
-    ├── <span class="t-file">nc/</span>                         <span class="t-note"># 규격 5종 · 테스트 리포트 · 가이드</span>
-    └── <span class="t-hi">presentation/</span>               <span class="t-note"># workflow.html · presentation.html</span>
+            <div class="t-row"><span class="t-path"><span class="t-dir">mfg-learning/</span></span><span class="t-note">프로젝트 루트</span></div>
+            <div class="t-row"><span class="t-path"><span class="t-br">├── </span><span class="t-hi">start.cmd</span></span><span class="t-note">오프라인 4종 실행 런처</span></div>
+            <div class="t-row"><span class="t-path"><span class="t-br">├── </span><span class="t-dir">dist/</span><span class="t-hi">index.html</span></span><span class="t-note">단일 오프라인 번들 (1.5 MB)</span></div>
+            <div class="t-row"><span class="t-path"><span class="t-br">├── </span><span class="t-dir">packages/</span></span><span class="t-note">핵심 소스 모듈</span></div>
+            <div class="t-row"><span class="t-path"><span class="t-br">│   ├── </span><span class="t-dir">nc-core/</span></span><span class="t-note">UI 분리 순수 NC 연산 커널</span></div>
+            <div class="t-row"><span class="t-path"><span class="t-br">│   │   ├── </span>profiles/</span><span class="t-note">SKT160LC · F400 JSON</span></div>
+            <div class="t-row"><span class="t-path"><span class="t-br">│   │   ├── </span>parser/</span><span class="t-note">FANUC 0i 파서 · 고정사이클</span></div>
+            <div class="t-row"><span class="t-path"><span class="t-br">│   │   ├── </span>kinematics/</span><span class="t-note">강체 기구학 · 오버트래블</span></div>
+            <div class="t-row"><span class="t-path"><span class="t-br">│   │   ├── </span>collision/</span><span class="t-note">HAZ-01~10 · L/D 경고</span></div>
+            <div class="t-row"><span class="t-path"><span class="t-br">│   │   └── </span>metrology/</span><span class="t-note">렌더 분리 0.001mm 측정</span></div>
+            <div class="t-row"><span class="t-path"><span class="t-br">│   ├── </span><span class="t-dir">nc-ui/</span></span><span class="t-note">교육 UX · 조작반 · 3D</span></div>
+            <div class="t-row"><span class="t-path"><span class="t-br">│   │   ├── </span><span class="t-am">lessons.js · machine.js</span></span><span class="t-note">3단 학습 · 가상장비 상태머신</span></div>
+            <div class="t-row"><span class="t-path"><span class="t-br">│   │   ├── </span><span class="t-am">panel.js · main.js</span></span><span class="t-note">FANUC 조작반 · 접이식 레일</span></div>
+            <div class="t-row"><span class="t-path"><span class="t-br">│   │   └── </span><span class="t-am">viewport-3d.js</span></span><span class="t-note">Three.js 3D · 실시간 절삭</span></div>
+            <div class="t-row"><span class="t-path"><span class="t-br">│   └── </span>nc-lathe/ · nc-mct/</span><span class="t-note">선반 · MCT 셋업 상태머신</span></div>
+            <div class="t-row"><span class="t-path"><span class="t-br">├── </span><span class="t-dir">tests/nc/</span></span><span class="t-note">회귀 테스트 5종 (10/10 PASS)</span></div>
+            <div class="t-row"><span class="t-path"><span class="t-br">├── </span><span class="t-dir">scripts/</span>build-singlefile.mjs</span><span class="t-note">esbuild 단일 HTML 패키저</span></div>
+            <div class="t-row"><span class="t-path"><span class="t-br">└── </span><span class="t-dir">docs/</span><span class="t-hi">nc/ · presentation/</span></span><span class="t-note">규격 5종 · 워크플로우 · PPT</span></div>
           </div>
 
           <div class="pipe-col">
