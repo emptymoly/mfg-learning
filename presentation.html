@@ -145,11 +145,13 @@
   .shot-dots i { width: 7px; height: 7px; border-radius: 50%; background: #475569; display: block; }
   .shot-img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
+    height: auto;
+    flex: 1;
+    min-height: 0;
+    object-fit: contain;
+    object-position: center;
     display: block;
-    background: #f1f5f9;
+    background: #0f172a;
   }
 
   /* Slide 1: Hero Cover */
@@ -322,10 +324,11 @@
     background: #0f172a;
     color: #e2e8f0;
     border-radius: 10px;
-    padding: 18px 22px;
+    padding: 16px 20px;
     font-family: var(--mono);
-    font-size: 12.2px;
-    line-height: 1.62;
+    font-size: 11.8px;
+    line-height: 1.52;
+    white-space: pre;
     overflow: hidden;
   }
   .t-dir { color: #60a5fa; font-weight: 700; }
