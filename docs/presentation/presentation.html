@@ -6,7 +6,7 @@
 <title>NC 실습실 · 제품 및 개발 사례 발표</title>
 <style>
   :root {
-    --stage: #e9edf2;
+    --stage: #e5eaf0;
     --paper: #ffffff;
     --subtle: #f8fafc;
     --line: #e2e8f0;
@@ -36,23 +36,21 @@
     overflow: hidden;
   }
 
-  /* Deck Layout */
   .deck-shell {
     width: 100vw;
     height: 100vh;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 20px 24px 58px;
+    padding: 18px 22px 56px;
   }
 
   .slide-frame {
-    width: min(1240px, calc(100vw - 48px), calc((100vh - 84px) * 16 / 9));
+    width: min(1260px, calc(100vw - 44px), calc((100vh - 80px) * 16 / 9));
     aspect-ratio: 16 / 9;
     background: var(--paper);
     border-radius: 10px;
-    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12), 0 1px 3px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 22px 54px rgba(15, 23, 42, 0.14), 0 1px 3px rgba(15, 23, 42, 0.06);
     position: relative;
     overflow: hidden;
   }
@@ -60,7 +58,7 @@
   .slide {
     position: absolute;
     inset: 0;
-    padding: 46px 56px 40px;
+    padding: 36px 46px 30px;
     display: none;
     flex-direction: column;
     justify-content: space-between;
@@ -68,30 +66,30 @@
   }
   .slide.active { display: flex; }
 
-  /* Slide Header */
+  /* Header & Footer */
   .s-head {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    padding-bottom: 16px;
+    padding-bottom: 12px;
     border-bottom: 1px solid var(--line);
-    margin-bottom: 24px;
+    margin-bottom: 18px;
+    flex: none;
   }
   .s-kicker {
     font-family: var(--mono);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.08em;
-    text-transform: uppercase;
     color: var(--blue);
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
   .s-title {
-    font-size: 27px;
+    font-size: 25px;
     font-weight: 800;
     letter-spacing: -0.03em;
     color: var(--ink);
-    line-height: 1.2;
+    line-height: 1.18;
   }
   .s-meta {
     font-family: var(--mono);
@@ -102,346 +100,321 @@
 
   .s-body {
     flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: 0;
   }
 
   .s-foot {
+    flex: none;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 14px;
+    padding-top: 10px;
     border-top: 1px solid var(--line);
     font-size: 11.5px;
     color: var(--ink-3);
-    margin-top: 18px;
+    margin-top: 14px;
   }
-  .s-foot-right {
-    font-family: var(--mono);
-    font-variant-numeric: tabular-nums;
-  }
+  .s-foot-right { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 
-  /* Cover Slide */
-  .slide-cover {
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
-    color: #ffffff;
-    padding: 60px 68px;
+  /* Screenshot Frame */
+  .shot-box {
+    background: #0f172a;
+    border: 1px solid var(--line-dark);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+    display: flex;
+    flex-direction: column;
   }
-  .cover-top {
+  .shot-bar {
+    height: 26px;
+    background: #1e293b;
+    padding: 0 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: #94a3b8;
+    flex: none;
+  }
+  .shot-dots { display: flex; gap: 5px; }
+  .shot-dots i { width: 7px; height: 7px; border-radius: 50%; background: #475569; display: block; }
+  .shot-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    background: #f1f5f9;
+  }
+
+  /* Slide 1: Hero Cover */
+  .slide-cover {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+    color: #ffffff;
+    padding: 44px 52px;
+  }
+  .cover-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 0.92fr 1.18fr;
+    gap: 34px;
+    align-items: center;
   }
   .cover-badge {
+    display: inline-block;
     font-family: var(--mono);
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.08em;
     color: #93c5fd;
     border: 1px solid rgba(147, 197, 253, 0.35);
-    padding: 5px 12px;
+    padding: 4px 10px;
     border-radius: 4px;
-  }
-  .cover-tag {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: rgba(255, 255, 255, 0.65);
-  }
-  .cover-main {
-    margin: auto 0;
-    max-width: 860px;
+    margin-bottom: 16px;
   }
   .cover-h1 {
-    font-size: 52px;
+    font-size: 48px;
     font-weight: 800;
     letter-spacing: -0.04em;
-    line-height: 1.12;
-    margin-bottom: 18px;
+    line-height: 1.1;
+    margin-bottom: 14px;
   }
   .cover-lead {
-    font-size: 19px;
+    font-size: 16.5px;
     line-height: 1.55;
     color: rgba(255, 255, 255, 0.82);
-    font-weight: 400;
-    max-width: 720px;
+    margin-bottom: 24px;
   }
   .cover-kpis {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    padding-top: 26px;
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .cover-kpi {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    padding: 11px 14px;
   }
   .cover-kpi-val {
     font-family: var(--mono);
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 800;
     color: #ffffff;
     font-variant-numeric: tabular-nums;
   }
-  .cover-kpi-lbl {
-    font-size: 12px;
-    color: rgba(255, 255, 255, 0.65);
-    margin-top: 4px;
-  }
+  .cover-kpi-lbl { font-size: 11.5px; color: rgba(255, 255, 255, 0.68); margin-top: 2px; }
 
-  /* Grids & Cards */
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  /* Visual Layouts */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .split-main { display: grid; grid-template-columns: 1.65fr 0.85fr; gap: 20px; align-items: stretch; height: 100%; }
 
-  .card {
+  /* Goal Cards */
+  .pillar {
     background: var(--subtle);
     border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 18px 20px;
-  }
-  .card-white {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 18px 20px;
-  }
-  .card-accent {
-    border-top: 3px solid var(--blue);
-  }
-  .card-navy {
-    border-top: 3px solid var(--navy);
-  }
-  .card-red {
-    border-top: 3px solid var(--red);
-  }
-  .card-green {
-    border-top: 3px solid var(--green);
-  }
-
-  .card-num {
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 800;
-    color: var(--blue);
-    letter-spacing: 0.05em;
-    margin-bottom: 8px;
-  }
-  .card-title {
-    font-size: 15.5px;
-    font-weight: 800;
-    color: var(--ink);
-    letter-spacing: -0.02em;
-    margin-bottom: 8px;
-  }
-  .card-text {
-    font-size: 13px;
-    color: var(--ink-2);
-    line-height: 1.55;
-  }
-
-  .list {
-    list-style: none;
+    border-top: 4px solid var(--navy);
+    border-radius: 10px;
+    padding: 22px;
     display: flex;
     flex-direction: column;
-    gap: 7px;
-    margin-top: 8px;
+    justify-content: space-between;
   }
-  .list li {
-    font-size: 12.8px;
-    color: var(--ink-2);
-    line-height: 1.5;
-    padding-left: 13px;
-    position: relative;
+  .pillar.red { border-top-color: var(--red); }
+  .pillar.blue { border-top-color: var(--blue); }
+  .pillar.green { border-top-color: var(--green); }
+  .pillar-big {
+    font-family: var(--mono);
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.03em;
+    margin-bottom: 10px;
   }
-  .list li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 8px;
-    width: 5px;
-    height: 1.8px;
-    background: var(--blue);
+  .pillar-title { font-size: 17px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.02em; }
+  .pillar-desc { font-size: 13.5px; color: var(--ink-2); line-height: 1.5; }
+
+  .goal-banner {
+    margin-top: 18px;
+    background: #0f172a;
+    color: #fff;
+    border-radius: 10px;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .goal-banner-title { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+  .goal-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .goal-pill {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    background: rgba(59, 130, 246, 0.22);
+    border: 1px solid rgba(147, 197, 253, 0.35);
+    color: #bfdbfe;
+    padding: 5px 11px;
+    border-radius: 6px;
   }
 
-  /* Process Step Strip */
+  /* Process Strip */
   .step-strip {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 12px;
-    margin-bottom: 20px;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex: none;
   }
   .step-box {
-    background: var(--paper);
+    background: var(--subtle);
     border: 1px solid var(--line);
     border-radius: 8px;
-    padding: 16px 14px;
+    padding: 10px 12px;
     position: relative;
   }
   .step-box::after {
     content: "→";
     position: absolute;
-    right: -11px;
+    right: -10px;
     top: 50%;
     transform: translateY(-50%);
     font-size: 13px;
     font-weight: 800;
     color: var(--line-dark);
-    z-index: 2;
   }
   .step-box:last-child::after { display: none; }
-  .step-code {
-    display: inline-block;
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 800;
-    background: var(--blue-soft);
-    color: var(--blue);
-    padding: 2px 7px;
-    border-radius: 4px;
-    margin-bottom: 8px;
-  }
-  .step-name {
-    font-size: 14px;
-    font-weight: 800;
-    color: var(--ink);
-    margin-bottom: 6px;
-    letter-spacing: -0.02em;
-  }
-  .step-desc {
-    font-size: 12px;
-    color: var(--ink-2);
-    line-height: 1.48;
-  }
+  .step-code { font-family: var(--mono); font-size: 10.5px; font-weight: 800; color: var(--blue); }
+  .step-name { font-size: 13.5px; font-weight: 800; margin-top: 2px; }
+  .step-sub { font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
 
-  /* Tables */
-  .tbl {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 12.5px;
+  /* Feature Callout Stack */
+  .callout-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: center;
   }
-  .tbl th {
-    text-align: left;
-    padding: 10px 12px;
+  .callout {
     background: var(--subtle);
-    border-top: 1px solid var(--line-dark);
-    border-bottom: 1px solid var(--line-dark);
-    font-weight: 700;
-    color: var(--ink);
-    font-size: 12px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--blue);
+    border-radius: 8px;
+    padding: 12px 14px;
   }
-  .tbl td {
-    padding: 10px 12px;
-    border-bottom: 1px solid var(--line);
-    color: var(--ink-2);
-    vertical-align: top;
-    line-height: 1.45;
-  }
-  .tbl td.mono {
-    font-family: var(--mono);
-    font-size: 11.8px;
-    color: var(--ink);
-    font-variant-numeric: tabular-nums;
-  }
-  .pill {
-    display: inline-block;
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 4px;
-  }
-  .pill-pass { background: var(--green-soft); color: var(--green); }
-  .pill-blue { background: var(--blue-soft); color: var(--blue); }
-  .pill-red  { background: var(--red-soft); color: var(--red); }
+  .callout.red { border-left-color: var(--red); }
+  .callout.green { border-left-color: var(--green); }
+  .callout-k { font-family: var(--mono); font-size: 10.5px; font-weight: 800; color: var(--blue); margin-bottom: 3px; }
+  .callout.red .callout-k { color: var(--red); }
+  .callout.green .callout-k { color: var(--green); }
+  .callout-t { font-size: 14px; font-weight: 800; color: var(--ink); margin-bottom: 3px; }
+  .callout-d { font-size: 12px; color: var(--ink-2); line-height: 1.42; }
 
-  /* Before -> After Row */
-  .ba-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
+  /* Tree Diagram */
+  .tree-panel {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 10px;
+    padding: 18px 22px;
+    font-family: var(--mono);
+    font-size: 12.2px;
+    line-height: 1.62;
+    overflow: hidden;
   }
-  .ba-card {
+  .t-dir { color: #60a5fa; font-weight: 700; }
+  .t-file { color: #f8fafc; }
+  .t-note { color: #94a3b8; }
+  .t-hi { color: #34d399; font-weight: 700; }
+  .t-am { color: #fbbf24; font-weight: 700; }
+
+  .pipe-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: center;
+  }
+  .pipe-node {
+    background: var(--subtle);
     border: 1px solid var(--line);
     border-radius: 8px;
-    padding: 15px 17px;
-    background: var(--paper);
+    padding: 13px 15px;
+    position: relative;
   }
-  .ba-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
-  }
-  .ba-title { font-size: 14px; font-weight: 800; color: var(--ink); }
-  .ba-rows { display: flex; flex-direction: column; gap: 7px; }
-  .ba-row {
-    display: grid;
-    grid-template-columns: 58px 1fr;
-    gap: 10px;
-    font-size: 12.3px;
-    line-height: 1.45;
-    align-items: baseline;
-  }
-  .ba-lbl {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    font-weight: 800;
-    text-align: center;
-    padding: 2px 0;
-    border-radius: 4px;
-  }
-  .ba-lbl.before { background: var(--red-soft); color: var(--red); }
-  .ba-lbl.after  { background: var(--green-soft); color: var(--green); }
+  .pipe-node-k { font-family: var(--mono); font-size: 10.5px; font-weight: 800; color: var(--blue); }
+  .pipe-node-t { font-size: 14px; font-weight: 800; margin-top: 2px; }
+  .pipe-node-d { font-size: 12px; color: var(--ink-2); margin-top: 3px; }
+  .pipe-arrow { text-align: center; font-size: 14px; font-weight: 800; color: var(--line-dark); line-height: 0.7; }
 
-  /* Big KPI Band */
-  .kpi-band {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
-    margin-bottom: 20px;
-  }
+  /* KPI & URL Cards */
   .kpi-box {
     background: var(--subtle);
     border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 18px 20px;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
   }
   .kpi-val {
     font-family: var(--mono);
-    font-size: 28px;
+    font-size: 32px;
     font-weight: 800;
-    color: var(--ink);
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.02em;
   }
   .kpi-val.green { color: var(--green); }
   .kpi-val.blue { color: var(--blue); }
-  .kpi-lbl {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--ink-2);
-    margin-top: 4px;
+  .kpi-lbl { font-size: 13.5px; font-weight: 800; margin-top: 6px; }
+  .kpi-sub { font-size: 11.5px; color: var(--ink-3); margin-top: 3px; }
+
+  .url-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 18px;
   }
-  .kpi-sub {
-    font-size: 11.5px;
-    color: var(--ink-3);
-    margin-top: 2px;
+  .url-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .url-name { font-size: 14px; font-weight: 800; color: var(--ink); }
+  .url-link { font-family: var(--mono); font-size: 11.8px; color: var(--blue); margin-top: 3px; }
+  .pill-pass {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--green-soft);
+    color: var(--green);
+    padding: 4px 9px;
+    border-radius: 5px;
+    flex-shrink: 0;
   }
 
-  /* Bottom Navigation Bar */
+  /* Nav Bar */
   .nav-bar {
     position: fixed;
     left: 50%;
     bottom: 12px;
     transform: translateX(-50%);
     background: rgba(15, 23, 42, 0.92);
-    color: #ffffff;
+    color: #fff;
     border-radius: 999px;
     padding: 6px 10px;
     display: flex;
     align-items: center;
     gap: 8px;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.24);
     z-index: 40;
   }
   .nav-btn {
@@ -454,19 +427,11 @@
     border-radius: 999px;
     cursor: pointer;
     text-decoration: none;
-    transition: background 0.12s ease;
   }
   .nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
-  .nav-count {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: #93c5fd;
-    padding: 0 8px;
-    font-variant-numeric: tabular-nums;
-  }
+  .nav-count { font-family: var(--mono); font-size: 12px; color: #93c5fd; padding: 0 8px; font-variant-numeric: tabular-nums; }
   .nav-sep { width: 1px; height: 14px; background: rgba(255, 255, 255, 0.2); }
 
-  /* Print PDF Support */
   @media print {
     html, body { background: #fff; overflow: visible; height: auto; }
     .deck-shell { display: block; padding: 0; height: auto; width: auto; }
@@ -478,91 +443,88 @@
 </head>
 <body>
 <div class="deck-shell">
-  <div class="slide-frame" id="deck">
+  <div class="slide-frame">
 
     <!-- SLIDE 1: COVER -->
     <section class="slide slide-cover active">
-      <div class="cover-top">
-        <span class="cover-badge">INDUSTRIAL TRAINING PRODUCT</span>
-        <span class="cover-tag">HYUNDAI WIA SKT160LC · F400 · FANUC 0i</span>
-      </div>
-      <div class="cover-main">
-        <h1 class="cover-h1">NC 실습실</h1>
-        <p class="cover-lead">
-          생성형 AI 기반 지식 활용 · 바이브코딩 개발 방법론을 적용해 구축한<br />
-          서버 없는 3D CNC 선반 · 3축 MCT 실기 및 위험 인지 교육 플랫폼
-        </p>
-      </div>
-      <div class="cover-kpis">
+      <div class="cover-grid">
         <div>
-          <div class="cover-kpi-val">2종</div>
-          <div class="cover-kpi-lbl">SKT160LC 선반 · F400 MCT</div>
+          <span class="cover-badge">CNC · 3-AXIS MCT PRACTICAL TRAINING</span>
+          <h1 class="cover-h1">NC 실습실</h1>
+          <p class="cover-lead">
+            HYUNDAI WIA SKT160LC · F400 실기 절차와<br />
+            보정 누락 충돌 위험을 브라우저에서 바로 체험하는<br />
+            무서버 3D 교육 플랫폼
+          </p>
+          <div class="cover-kpis">
+            <div class="cover-kpi">
+              <div class="cover-kpi-val">2종</div>
+              <div class="cover-kpi-lbl">SKT160LC 선반 · F400 MCT</div>
+            </div>
+            <div class="cover-kpi">
+              <div class="cover-kpi-val">10/10</div>
+              <div class="cover-kpi-lbl">자동 회귀 검증 통과</div>
+            </div>
+            <div class="cover-kpi">
+              <div class="cover-kpi-val">0.000mm</div>
+              <div class="cover-kpi-lbl">이론치 대비 측정 오차</div>
+            </div>
+            <div class="cover-kpi">
+              <div class="cover-kpi-val">1.5 MB</div>
+              <div class="cover-kpi-lbl">단일 HTML · 무서버 실행</div>
+            </div>
+          </div>
         </div>
-        <div>
-          <div class="cover-kpi-val">10/10</div>
-          <div class="cover-kpi-lbl">자동 회귀 검증 전수 통과</div>
-        </div>
-        <div>
-          <div class="cover-kpi-val">0.000mm</div>
-          <div class="cover-kpi-lbl">G-code 이론치 대비 측정 오차</div>
-        </div>
-        <div>
-          <div class="cover-kpi-val">1,508 KB</div>
-          <div class="cover-kpi-lbl">단일 HTML 오프라인 실행</div>
+        <div class="shot-box" style="border-color:rgba(255,255,255,0.2);">
+          <div class="shot-bar">
+            <span class="shot-dots"><i></i><i></i><i></i></span>
+            <span>pentestmage.com/mfg-learning/</span>
+          </div>
+          <img class="shot-img" src="./assets/mfg-cnc.png" alt="NC 실습실 SKT160LC 화면" />
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 2: PROBLEM & OBJECTIVE -->
+    <!-- SLIDE 2: WHAT WE AIMED FOR -->
     <section class="slide">
       <div class="s-head">
         <div>
-          <div class="s-kicker">01 · BACKGROUND &amp; OBJECTIVE</div>
-          <h2 class="s-title">현장 가공 교육의 제약과 제품 목표</h2>
+          <div class="s-kicker">01 · GOAL</div>
+          <h2 class="s-title">무엇을 목표했는가</h2>
         </div>
-        <span class="s-meta">PROBLEM → SOLUTION</span>
+        <span class="s-meta">TARGET PROBLEM → PRODUCT GOAL</span>
       </div>
       <div class="s-body">
         <div class="grid-3">
-          <div class="card card-red">
-            <div class="card-num">PAIN 01 · 안전 리스크</div>
-            <div class="card-title">보정 누락 시 즉각적인 충돌 사고</div>
-            <p class="card-text">
-              선반 OFFSET(GEOM/WEAR) 미입력이나 MCT G43 H 길이 보정 누락은 실장비에서 공구 파손·척/바이스 충돌로 직결되어 초보자 반복 실습이 어렵습니다.
-            </p>
+          <div class="pillar red">
+            <div>
+              <div class="pillar-big">HAZ-01~10</div>
+              <div class="pillar-title">보정 실수 · 충돌 위험 인지</div>
+              <p class="pillar-desc">선반 OFFSET·MCT G43 H 누락 시 발생하는 충돌을 안전하게 의도 체험</p>
+            </div>
           </div>
-          <div class="card card-red">
-            <div class="card-num">PAIN 02 · 장비 접근성</div>
-            <div class="card-title">장비 대수 부족과 높은 도입 장벽</div>
-            <p class="card-text">
-              국가기술자격(컴퓨터응용가공산업기사) 수험생과 훈련생은 강의실 밖에서 FANUC 조작반과 셋업 절차를 미리 연습할 수단이 부족합니다.
-            </p>
+          <div class="pillar blue">
+            <div>
+              <div class="pillar-big">FANUC 0i</div>
+              <div class="pillar-title">실기 시험 절차 그대로 실습</div>
+              <p class="pillar-desc">원점(X→Z) · MPG 0.5mm 터치 · 아큐센터 · 프리세터 · 10mm 게이지 구현</p>
+            </div>
           </div>
-          <div class="card card-red">
-            <div class="card-num">PAIN 03 · 기존 도구 한계</div>
-            <div class="card-title">시뮬레이터 중심 UI의 높은 학습 부담</div>
-            <p class="card-text">
-              기존 상용 시뮬레이터는 복잡한 메뉴와 설치·라이선스 의존성이 있어 "셋업 순서와 위험 원인 이해"라는 교육 목적에 맞지 않습니다.
-            </p>
+          <div class="pillar green">
+            <div>
+              <div class="pillar-big">0 SERVER</div>
+              <div class="pillar-title">설치 · 서버 없는 즉시 배포</div>
+              <p class="pillar-desc">단일 HTML 파일 또는 웹 URL 접속만으로 강의실·외부 PC 즉시 실행</p>
+            </div>
           </div>
         </div>
 
-        <div class="card-white card-accent" style="margin-top: 20px;">
-          <div class="card-num">PRODUCT DIRECTION</div>
-          <div class="card-title">설치·서버 없이 바로 실행하는 3D 실기 · 위험 체험 교육 제품</div>
-          <div class="grid-3" style="margin-top: 12px;">
-            <div>
-              <strong style="font-size:13px;">자격증 실기 절차 100% 반영</strong>
-              <p class="card-text" style="margin-top:3px;">시험정리 PDF 기반 선반 MPG 0.5mm 터치·MCT 아큐센터/프리세터·10mm 게이지 검증 구현</p>
-            </div>
-            <div>
-              <strong style="font-size:13px;">위험 시나리오 의도적 체험</strong>
-              <p class="card-text" style="margin-top:3px;">보정 누락·G00 급속 진입·오버트래블 발생 시 즉시 정지 및 사고 원인 피드백</p>
-            </div>
-            <div>
-              <strong style="font-size:13px;">단일 파일 오프라인 배포</strong>
-              <p class="card-text" style="margin-top:3px;">별도 서버나 인터넷 없이 <code>dist/index.html</code> 더블클릭만으로 강의실 PC 즉시 배포</p>
-            </div>
+        <div class="goal-banner">
+          <div class="goal-banner-title">복잡한 상용 시뮬레이터가 아닌, 교육생이 직접 조작하며 배우는 3D 실기 훈련 제품</div>
+          <div class="goal-pills">
+            <span class="goal-pill">개념 이해</span>
+            <span class="goal-pill">직접 조작 · 단계 시연</span>
+            <span class="goal-pill">충돌 체험 · 확인 문제</span>
           </div>
         </div>
       </div>
@@ -572,62 +534,48 @@
       </div>
     </section>
 
-    <!-- SLIDE 3: METHODOLOGY -->
+    <!-- SLIDE 3: HOW WE BUILT IT (METHODOLOGY + WORKFLOW SCREENSHOT) -->
     <section class="slide">
       <div class="s-head">
         <div>
-          <div class="s-kicker">02 · DEVELOPMENT METHODOLOGY</div>
-          <h2 class="s-title">빅테크 AI 단기 클래스 방법론의 실전 적용</h2>
+          <div class="s-kicker">02 · PROCESS &amp; ARCHITECTURE</div>
+          <h2 class="s-title">어떻게 만들었는가 (AI 단기 클래스 방법론 · 노드 워크플로우)</h2>
         </div>
-        <span class="s-meta">P01 → P05 · SPEC-FIRST</span>
+        <span class="s-meta">P01 → P05 · 22 NODES · 35 EDGES</span>
       </div>
       <div class="s-body">
         <div class="step-strip">
-          <div class="step-box">
-            <span class="step-code">P01</span>
-            <div class="step-name">읽기 전용 분석</div>
-            <p class="step-desc">코드 작성 전 PDF·정본 저장소·도면을 대조해 요구사항과 모순을 먼저 확정</p>
-          </div>
-          <div class="step-box">
-            <span class="step-code">P02</span>
-            <div class="step-name">규격·커널 구현</div>
-            <p class="step-desc">기준 문서 5종 고정 후 UI와 분리된 순수 연산 코어(<code>nc-core</code>) 우선 구현</p>
-          </div>
-          <div class="step-box">
-            <span class="step-code">P03</span>
-            <div class="step-name">IDE·디자인 개선</div>
-            <p class="step-desc">Stitch 디자인 프롬프트로 UI 시안 도출 후 교육 중심 인터랙션으로 반복 개선</p>
-          </div>
-          <div class="step-box">
-            <span class="step-code">P04</span>
-            <div class="step-name">자동 회귀 테스트</div>
-            <p class="step-desc">오버트래블·충돌 10종·0.001mm 오차·셋업 전이를 코드 레벨로 전수 검증</p>
-          </div>
-          <div class="step-box">
-            <span class="step-code">P05</span>
-            <div class="step-name">결함 원인 해결</div>
-            <p class="step-desc">3D 렌더링·충돌 오탐·서버 의존성 결함을 로그와 기하 연산 기준으로 직접 수정</p>
-          </div>
+          <div class="step-box"><div class="step-code">P01 분석</div><div class="step-name">원천 데이터 대조</div><div class="step-sub">PDF · ForgeAX · 도면 90종</div></div>
+          <div class="step-box"><div class="step-code">P02 커널</div><div class="step-name">단일 연산 엔진</div><div class="step-sub">파서 · 충돌 · 0.001mm</div></div>
+          <div class="step-box"><div class="step-code">P03 디자인</div><div class="step-name">Stitch · 교육 UX</div><div class="step-sub">접이식 레일 · 대형 조작반</div></div>
+          <div class="step-box"><div class="step-code">P04 검증</div><div class="step-name">자동 회귀 5스위트</div><div class="step-sub">10/10 PASS · 0.000mm</div></div>
+          <div class="step-box"><div class="step-code">P05 배포</div><div class="step-name">결함 수정 · 라이브</div><div class="step-sub">단면 보정 · Cloudflare 배포</div></div>
         </div>
 
-        <div class="grid-2">
-          <div class="card card-navy">
-            <div class="card-num">PROMPTING STRATEGY</div>
-            <div class="card-title">일괄 생성을 배제한 5단계 분할 투입</div>
-            <ul class="list">
-              <li>한 번에 앱 전체를 생성하면 문서·로직·임의 디자인이 뒤섞이는 문제를 차단</li>
-              <li><b>규격 고정 → UI 셸 → 공통 커널 → 실기 기능 → 회귀 검수</b> 순으로 단계별 게이트 운영</li>
-              <li>각 단계 산출물 검증 완료 후 다음 프롬프트를 투입해 환각과 범위 이탈 방지</li>
-            </ul>
+        <div class="split-main" style="min-height:0; flex:1;">
+          <div class="shot-box">
+            <div class="shot-bar">
+              <span class="shot-dots"><i></i><i></i><i></i></span>
+              <span>pentestmage.com/mfg-learning/workflow.html</span>
+            </div>
+            <img class="shot-img" src="./assets/mfg-workflow.png" alt="노드형 시스템 워크플로우" />
           </div>
-          <div class="card card-accent">
-            <div class="card-num">STITCH DESIGN PROMPTING</div>
-            <div class="card-title">디자인 시스템 선행 고정</div>
-            <ul class="list">
-              <li>Google Stitch 전용 구조화 프롬프트(<code>design-prompt.md</code>) 작성 후 라이트 엔지니어링 톤 확정</li>
-              <li>다크 네온·과장된 카드 그리드 배제, <code>tabular-nums</code> 수치 가독성과 조작반 직관성 우선</li>
-              <li>실제 SKT160LC 조작반 배치 레퍼런스를 반영해 교육생의 현장 전이력 확보</li>
-            </ul>
+          <div class="callout-stack">
+            <div class="callout">
+              <div class="callout-k">SPEC-FIRST</div>
+              <div class="callout-t">5단계 분할 프롬프팅</div>
+              <div class="callout-d">규격 5종 선행 고정 후 커널→UI→검증 순차 투입</div>
+            </div>
+            <div class="callout">
+              <div class="callout-k">SINGLE KERNEL</div>
+              <div class="callout-t">장비 JSON 교체 구조</div>
+              <div class="callout-d">앱 복제 없이 프로파일 교체로 SKT160LC↔F400 전환</div>
+            </div>
+            <div class="callout green">
+              <div class="callout-k">INTERACTIVE MAP</div>
+              <div class="callout-t">노드형 관계 캔버스</div>
+              <div class="callout-d">원천→규격→커널→UI→배포 전 구간 의존성 추적</div>
+            </div>
           </div>
         </div>
       </div>
@@ -637,124 +585,80 @@
       </div>
     </section>
 
-    <!-- SLIDE 4: DATA GROUNDING -->
+    <!-- SLIDE 4: REAL MACHINING REFERENCE (pentestmage.com/app/nc) -->
     <section class="slide">
       <div class="s-head">
         <div>
-          <div class="s-kicker">03 · SOURCE GROUNDING &amp; CROSS-CHECK</div>
-          <h2 class="s-title">원천 데이터 수집 · 교차 검증 및 장비 제원 확정</h2>
+          <div class="s-kicker">03 · REAL MACHINING REFERENCE</div>
+          <h2 class="s-title">실제 가공 시뮬레이션 화면 (pentestmage.com/app/nc)</h2>
         </div>
-        <span class="s-meta">NO UNVERIFIED ASSUMPTIONS</span>
+        <span class="s-meta">FORGEAX NC SIMULATOR · CNC &amp; MCT</span>
       </div>
       <div class="s-body">
-        <table class="tbl" style="margin-bottom: 18px;">
-          <thead>
-            <tr>
-              <th style="width: 170px;">원천 소스</th>
-              <th style="width: 190px;">수집 데이터</th>
-              <th>추출 · 교차 검증 항목</th>
-              <th style="width: 170px;">반영 모듈</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="mono">시험정리 PDF (16p)</td>
-              <td>컴퓨터응용가공산업기사 실기 절차·사진</td>
-              <td>선반 MPG 0.5mm 터치 · T01/03/05/07 · MCT T05 아큐센터/프리세터 · 10mm 게이지 블록</td>
-              <td class="mono">lessons.js / setup</td>
-            </tr>
-            <tr>
-              <td class="mono">ForgeAX (origin/main)</td>
-              <td>단일 커널 아키텍처 · 실장비 프로파일 규격</td>
-              <td>F400(X762/Y410/Z510) · SKT160LC(X165/Z530) 실제 축 행정·BT40·10인치 척 제원 대조</td>
-              <td class="mono">nc-core/profiles/</td>
-            </tr>
-            <tr>
-              <td class="mono">Q-Net 공개도면 (90종)</td>
-              <td>선반 45종 · MCT 45종 국가기술자격 도면</td>
-              <td>Ø50×100 원통(홈 4mm·나사) · 70×70×28 각재(포켓·드릴·탭) 가공 치수 기준 정리</td>
-              <td class="mono">cut-models.js</td>
-            </tr>
-            <tr>
-              <td class="mono">Stitch UI 시안</td>
-              <td>디자인 프롬프트 · 조작반 레퍼런스 캡처</td>
-              <td>라이트 엔지니어링 팔레트 · FANUC CRT/키패드/MPG 배치 · 행간/가독성 토큰 확정</td>
-              <td class="mono">DESIGN.md / panel.js</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-num">LATHE PROFILE · HYUNDAI WIA SKT160LC</div>
-            <div class="card-title">2축 CNC 선반 · FANUC 0i-TF</div>
-            <p class="card-text">행정 X165 / Z530mm · 최고 4,500rpm · 10인치 3조 척 · T01(황삭 R0.8) · T03(정삭 R0.4) · T05(홈 4mm 척측 기준) · T07(나사)</p>
+        <div class="grid-2" style="height: 100%; align-items: stretch;">
+          <div class="shot-box">
+            <div class="shot-bar">
+              <span class="shot-dots"><i></i><i></i><i></i></span>
+              <span>pentestmage.com/app/nc/cnc — CNC 선반 (SKT160LC)</span>
+            </div>
+            <img class="shot-img" src="./assets/app-nc-cnc.png" alt="pentestmage.com/app/nc/cnc 화면" />
           </div>
-          <div class="card">
-            <div class="card-num">MCT PROFILE · HYUNDAI WIA F400</div>
-            <div class="card-title">3축 수직형 MCT · FANUC 0i-MF Plus</div>
-            <p class="card-text">행정 X762 / Y410 / Z510mm · 최고 12,000rpm · BT40 24T ATC · T01(센터드릴) · T02(드릴) · T03(탭) · T04(엔드밀) · T05(아큐센터/프리세터 50mm)</p>
+          <div class="shot-box">
+            <div class="shot-bar">
+              <span class="shot-dots"><i></i><i></i><i></i></span>
+              <span>pentestmage.com/app/nc/mct — 3축 MCT (F400)</span>
+            </div>
+            <img class="shot-img" src="./assets/app-nc-mct.png" alt="pentestmage.com/app/nc/mct 화면" />
           </div>
         </div>
       </div>
       <div class="s-foot">
-        <span>NC 실습실 · 제품 및 개발 사례</span>
+        <span>실제 가공 검증 시뮬레이터(ForgeAX)의 장비 제원·기구학 구조를 교육용 실습실로 특화 확장</span>
         <span class="s-foot-right">04 / 08</span>
       </div>
     </section>
 
-    <!-- SLIDE 5: PIPELINE & DELIVERABLES -->
+    <!-- SLIDE 5: WHAT WAS BUILT - CNC LATHE -->
     <section class="slide">
       <div class="s-head">
         <div>
-          <div class="s-kicker">04 · ARCHITECTURE &amp; STAGE DELIVERABLES</div>
-          <h2 class="s-title">단계별 프롬프팅 결과물과 단일 커널 구조</h2>
+          <div class="s-kicker">04 · DELIVERABLE — CNC LATHE</div>
+          <h2 class="s-title">만들어진 제품 ① · CNC 선반 실기 (HYUNDAI WIA SKT160LC)</h2>
         </div>
-        <span class="s-meta">SINGLE KERNEL · 5 STAGES</span>
+        <span class="s-meta">FANUC 0i-TF · X165 / Z530 · 10" CHUCK</span>
       </div>
       <div class="s-body">
-        <table class="tbl">
-          <thead>
-            <tr>
-              <th style="width: 90px;">단계</th>
-              <th style="width: 170px;">프롬프트 목표</th>
-              <th>실제 생성 산출물</th>
-              <th style="width: 240px;">핵심 설계 결정</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="mono"><span class="pill pill-blue">STEP 0</span></td>
-              <td>기준 문서 · 규격 고정</td>
-              <td class="mono">docs/nc/{requirements, architecture, DESIGN, vendor-policy}.md, features.json</td>
-              <td>장비 2종 고정, MIT/Apache/BSD 라이선스 정책(GPL 복사 금지)</td>
-            </tr>
-            <tr>
-              <td class="mono"><span class="pill pill-blue">STEP 1</span></td>
-              <td>단일 NC 연산 커널</td>
-              <td class="mono">packages/nc-core/{profiles, parser, kinematics, collision, metrology}</td>
-              <td>선반·MCT 앱 복제 금지, 장비 JSON 교체형 단일 엔진 + 렌더 분리 0.001mm 연산</td>
-            </tr>
-            <tr>
-              <td class="mono"><span class="pill pill-blue">STEP 2</span></td>
-              <td>교육 UI · FANUC 조작반</td>
-              <td class="mono">packages/nc-ui/{lessons, machine, panel, main}.js, styles/workbench.css</td>
-              <td>시뮬레이터 메뉴 축소, 3D 실습 뷰포트 최대화 + 실장비형 조작반 우측 고정</td>
-            </tr>
-            <tr>
-              <td class="mono"><span class="pill pill-blue">STEP 3</span></td>
-              <td>실기 절차 · 3D 절삭 연동</td>
-              <td class="mono">packages/nc-ui/{viewport-3d.js, sim/cut-models.js}, nc-lathe, nc-mct</td>
-              <td>공구별 3D 형상·실시간 소재 제거·아큐센터/프리세터/10mm 게이지 블록 연동</td>
-            </tr>
-            <tr>
-              <td class="mono"><span class="pill pill-pass">STEP 4</span></td>
-              <td>회귀 검증 · 무서버 배포</td>
-              <td class="mono">tests/nc/*.test.js, scripts/build-singlefile.mjs, dist/index.html, start.cmd</td>
-              <td>5개 자동 테스트 스위트 10/10 통과, esbuild 단일 HTML 번들로 서버 의존성 제거</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="split-main">
+          <div class="shot-box">
+            <div class="shot-bar">
+              <span class="shot-dots"><i></i><i></i><i></i></span>
+              <span>pentestmage.com/mfg-learning/ — CNC 선반 SKT160LC</span>
+            </div>
+            <img class="shot-img" src="./assets/mfg-cnc.png" alt="NC 실습실 CNC 선반 화면" />
+          </div>
+          <div class="callout-stack">
+            <div class="callout">
+              <div class="callout-k">LAYOUT</div>
+              <div class="callout-t">실습 집중형 2분할 화면</div>
+              <div class="callout-d">접이식 커리큘럼(기본 닫힘) · 대형 3D 가공부 · 확대된 FANUC 조작반</div>
+            </div>
+            <div class="callout">
+              <div class="callout-k">SETUP FLOW</div>
+              <div class="callout-t">현장 실기 절차 구현</div>
+              <div class="callout-d">X→Z 원점 복귀 · MPG 0.5mm 시삭 · WORK SHIFT · T01/03/05/07 보정</div>
+            </div>
+            <div class="callout red">
+              <div class="callout-k">HAZARD CHECK</div>
+              <div class="callout-t">보정 누락 · 척 충돌 차단</div>
+              <div class="callout-d">OFFSET 미입력·G00 급속 침투·L/D 돌출비 초과 즉시 정지</div>
+            </div>
+            <div class="callout green">
+              <div class="callout-k">3D QUALITY</div>
+              <div class="callout-t">단면 평면 크리즈 보정</div>
+              <div class="callout-d">가공 전 평면 단면 음영 왜곡 제거 · 실시간 외경/단면 절삭</div>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="s-foot">
         <span>NC 실습실 · 제품 및 개발 사례</span>
@@ -762,57 +666,45 @@
       </div>
     </section>
 
-    <!-- SLIDE 6: PRODUCT FEATURES -->
+    <!-- SLIDE 6: WHAT WAS BUILT - 3-AXIS MCT -->
     <section class="slide">
       <div class="s-head">
         <div>
-          <div class="s-kicker">05 · PRODUCT CAPABILITIES</div>
-          <h2 class="s-title">교육 중심 3단 학습 흐름과 3D 실기 · 위험 체험</h2>
+          <div class="s-kicker">05 · DELIVERABLE — 3-AXIS MCT</div>
+          <h2 class="s-title">만들어진 제품 ② · 3축 머시닝센터 실기 (HYUNDAI WIA F400)</h2>
         </div>
-        <span class="s-meta">CONCEPT → PRACTICE → CHECK</span>
+        <span class="s-meta">FANUC 0i-MF Plus · X762 / Y410 / Z510 · BT40 24T</span>
       </div>
       <div class="s-body">
-        <div class="grid-3" style="margin-bottom: 18px;">
-          <div class="card card-accent">
-            <div class="card-num">STAGE 01 · 개념 이해</div>
-            <div class="card-title">공정 목적과 기준면 학습</div>
-            <ul class="list">
-              <li>원점 복귀 순서(X→Z), G54 공작물 좌표, H/D 보정의 물리적 의미 제시</li>
-              <li>자동 시연(현재 단계 실행)으로 표준 작업 동작 먼저 관찰</li>
-            </ul>
+        <div class="split-main">
+          <div class="shot-box">
+            <div class="shot-bar">
+              <span class="shot-dots"><i></i><i></i><i></i></span>
+              <span>pentestmage.com/mfg-learning/ — 머시닝센터 F400</span>
+            </div>
+            <img class="shot-img" src="./assets/mfg-mct.png" alt="NC 실습실 3축 MCT 화면" />
           </div>
-          <div class="card card-accent">
-            <div class="card-num">STAGE 02 · 직접 조작</div>
-            <div class="card-title">실제 FANUC 조작반 입력</div>
-            <ul class="list">
-              <li>MODE 전환, MPG 핸들(×100/×10/×1), CRT(POS·PROG·OFS/SET) 직접 조작</li>
-              <li>선반 WORK SHIFT·OFFSET, MCT 하이트프리세터·10mm 게이지 통과 검증</li>
-            </ul>
-          </div>
-          <div class="card card-accent">
-            <div class="card-num">STAGE 03 · 위험 체험 · 확인</div>
-            <div class="card-title">보정 누락 충돌 즉시 차단</div>
-            <ul class="list">
-              <li>보정값 0 또는 부호 오류로 실행 시 충돌 지점 정지 및 사고 원인 설명</li>
-              <li>공정별 확인 문제로 핵심 실기 포인트를 점검한 뒤 다음 단계 해금</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="card-white">
-            <div class="card-num">3D VISUAL PRECISION</div>
-            <div class="card-title">공구별 3D 모델링 · 실시간 절삭</div>
-            <p class="card-text">
-              선반(3조 척·CNMG/DNMG/홈/나사 바이트)과 MCT(바이스·BT40·센터드릴·드릴·탭·엔드밀·아큐센터)를 공구별 형상으로 구분하고, 경로 진행에 따라 소재 단면과 포켓을 실시간으로 제거합니다.
-            </p>
-          </div>
-          <div class="card-white">
-            <div class="card-num">SAFETY ENGINE</div>
-            <div class="card-title">전 구간 오버트래블 · 10종 충돌 탐지</div>
-            <p class="card-text">
-              소프트 리미트 초과(Overtravel), G00 급속 절삭 진입, 척·조/터렛/심압대/홀더/바이스 간섭, 선반 L/D 돌출비(3~6 심압대, 6 초과 방진구) 경고를 단일 커널에서 자동 판정합니다.
-            </p>
+          <div class="callout-stack">
+            <div class="callout">
+              <div class="callout-k">G54 ORIGIN</div>
+              <div class="callout-t">아큐센터 · 하이트프리세터</div>
+              <div class="callout-d">T05 아큐센터 R5 반경 보정 · 50mm 프리세터 영점 측정</div>
+            </div>
+            <div class="callout">
+              <div class="callout-k">TOOL H / D</div>
+              <div class="callout-t">T01~T04 공구별 3D 모델</div>
+              <div class="callout-d">센터드릴 · 드릴 · 탭 · 엔드밀 길이(H) 및 반경(D) 보정 입력</div>
+            </div>
+            <div class="callout green">
+              <div class="callout-k">10MM GAUGE</div>
+              <div class="callout-t">게이지 블록 통과 검증</div>
+              <div class="callout-d">G43 H03 Z10. 이동 후 10mm 블록 간극 통과 여부 즉시 판정</div>
+            </div>
+            <div class="callout red">
+              <div class="callout-k">HAZARD CHECK</div>
+              <div class="callout-t">프리세터 · 바이스 충돌 체험</div>
+              <div class="callout-d">프리세터 미제거 · G43 H 누락 실행 시 충돌 경보 및 원인 표시</div>
+            </div>
           </div>
         </div>
       </div>
@@ -822,58 +714,64 @@
       </div>
     </section>
 
-    <!-- SLIDE 7: ITERATIVE FIXES -->
+    <!-- SLIDE 7: DELIVERABLE DIRECTORY TREE -->
     <section class="slide">
       <div class="s-head">
         <div>
-          <div class="s-kicker">06 · ITERATIVE REFINEMENT (P05)</div>
-          <h2 class="s-title">실제 검수 과정에서 발견 · 해결한 핵심 결함</h2>
+          <div class="s-kicker">06 · PROJECT TREE &amp; BUILD PIPELINE</div>
+          <h2 class="s-title">최종 산출물 디렉터리 Tree 구조</h2>
         </div>
-        <span class="s-meta">BEFORE → AFTER</span>
+        <span class="s-meta">github.com/emptymoly/mfg-learning</span>
       </div>
       <div class="s-body">
-        <div class="ba-grid">
-          <div class="ba-card">
-            <div class="ba-head">
-              <span class="ba-title">1. 시뮬레이터 UI → 교육 중심 개편</span>
-              <span class="pill pill-pass">UX</span>
-            </div>
-            <div class="ba-rows">
-              <div class="ba-row"><span class="ba-lbl before">BEFORE</span><span>복잡한 상단 리본과 작은 3D 화면으로 실습 동선이 분산됨</span></div>
-              <div class="ba-row"><span class="ba-lbl after">AFTER</span><span>실습 3D 뷰포트 최대화 + 우측 실장비형 FANUC 조작반 + 하단 단계 가이드로 전면 재구성</span></div>
-            </div>
+        <div class="split-main">
+          <div class="tree-panel">
+<span class="t-dir">mfg-learning/</span>
+├── <span class="t-hi">start.cmd</span>                       <span class="t-note"># 오프라인 4종 실행 런처</span>
+├── <span class="t-dir">dist/</span>
+│   └── <span class="t-hi">index.html</span>                  <span class="t-note"># 단일 오프라인 번들 (1.5 MB)</span>
+├── <span class="t-dir">packages/</span>
+│   ├── <span class="t-dir">nc-core/</span>                    <span class="t-note"># UI 분리 순수 NC 연산 커널</span>
+│   │   ├── <span class="t-file">profiles/</span>               <span class="t-note"># SKT160LC · F400 JSON</span>
+│   │   ├── <span class="t-file">parser/</span>                 <span class="t-note"># FANUC 0i 토크나이저 · 고정사이클</span>
+│   │   ├── <span class="t-file">kinematics/</span>             <span class="t-note"># 강체 체인 · 오버트래블</span>
+│   │   ├── <span class="t-file">collision/</span>              <span class="t-note"># HAZ-01~10 · L/D 경고</span>
+│   │   └── <span class="t-file">metrology/</span>              <span class="t-note"># 렌더 분리 0.001mm 측정</span>
+│   ├── <span class="t-dir">nc-ui/</span>                      <span class="t-note"># 교육 UX · FANUC 조작반 · Three.js</span>
+│   │   ├── <span class="t-am">lessons.js / machine.js</span> <span class="t-note"># 3단 학습 · 가상 장비 상태머신</span>
+│   │   ├── <span class="t-am">panel.js / main.js</span>      <span class="t-note"># FANUC 조작반 · 접이식 커리큘럼</span>
+│   │   └── <span class="t-am">viewport-3d.js</span>          <span class="t-note"># 3D 모델링 · 실시간 절삭</span>
+│   ├── <span class="t-file">nc-lathe/</span> · <span class="t-file">nc-mct/</span>         <span class="t-note"># 선반 · MCT 셋업 상태머신</span>
+├── <span class="t-dir">tests/nc/</span>                       <span class="t-note"># 회귀 테스트 5종 (10/10 PASS)</span>
+├── <span class="t-dir">scripts/</span><span class="t-file">build-singlefile.mjs</span>    <span class="t-note"># esbuild 단일 HTML 패키저</span>
+└── <span class="t-dir">docs/</span>
+    ├── <span class="t-file">nc/</span>                         <span class="t-note"># 규격 5종 · 테스트 리포트 · 가이드</span>
+    └── <span class="t-hi">presentation/</span>               <span class="t-note"># workflow.html · presentation.html</span>
           </div>
 
-          <div class="ba-card">
-            <div class="ba-head">
-              <span class="ba-title">2. CNC 선반 단면 둥근 음영 보정</span>
-              <span class="pill pill-pass">3D GEOM</span>
+          <div class="pipe-col">
+            <div class="pipe-node">
+              <div class="pipe-node-k">01 · SOURCE</div>
+              <div class="pipe-node-t">packages/ + styles/</div>
+              <div class="pipe-node-d">nc-core · nc-ui · Three.js 모듈</div>
             </div>
-            <div class="ba-rows">
-              <div class="ba-row"><span class="ba-lbl before">BEFORE</span><span>LatheGeometry 공유 정점의 법선 보간으로 가공 전 평면 단면이 둥글게 보임</span></div>
-              <div class="ba-row"><span class="ba-lbl after">AFTER</span><span>단면·단차 코너에 중복 크리즈 정점 분리 및 미세 오프셋 제거로 완전 평면 음영 구현</span></div>
+            <div class="pipe-arrow">↓</div>
+            <div class="pipe-node">
+              <div class="pipe-node-k">02 · SINGLE BUNDLE</div>
+              <div class="pipe-node-t">esbuild → dist/index.html</div>
+              <div class="pipe-node-d">외부 CDN·서버 0%, 1.5 MB 단일 파일</div>
             </div>
-          </div>
-
-          <div class="ba-card">
-            <div class="ba-head">
-              <span class="ba-title">3. MCT 포켓 가림 · G71/G83 오탐 해결</span>
-              <span class="pill pill-pass">KERNEL</span>
+            <div class="pipe-arrow">↓</div>
+            <div class="pipe-node">
+              <div class="pipe-node-k">03 · STATIC HOSTING</div>
+              <div class="pipe-node-t">GitHub Pages (gh-pages)</div>
+              <div class="pipe-node-d">앱 · 워크플로우 · 발표자료 정적 배포</div>
             </div>
-            <div class="ba-rows">
-              <div class="ba-row"><span class="ba-lbl before">BEFORE</span><span>내부 박스가 포켓 절삭면을 가리고, G71/G83 복귀 구간에서 G00 충돌 오탐 발생</span></div>
-              <div class="ba-row"><span class="ba-lbl after">AFTER</span><span>폐곡면 조각 메시로 교체하고 잔여 소재 실시간 추적 로직을 도입해 오탐 0건 달성</span></div>
-            </div>
-          </div>
-
-          <div class="ba-card">
-            <div class="ba-head">
-              <span class="ba-title">4. 로컬 서버 의존성 완전 제거</span>
-              <span class="pill pill-pass">DEPLOY</span>
-            </div>
-            <div class="ba-rows">
-              <div class="ba-row"><span class="ba-lbl before">BEFORE</span><span>ESM 모듈 로딩을 위해 Node HTTP 서버 실행이 필요해 강의실 배포가 번거로움</span></div>
-              <div class="ba-row"><span class="ba-lbl after">AFTER</span><span>esbuild 단일 HTML 인라인 번들(1,508 KB)과 오프라인 <code>start.cmd</code>로 무서버 실행 완성</span></div>
+            <div class="pipe-arrow">↓</div>
+            <div class="pipe-node" style="border-color:var(--blue); background:var(--blue-soft);">
+              <div class="pipe-node-k">04 · LIVE ROUTE</div>
+              <div class="pipe-node-t">pentestmage.com/mfg-learning/</div>
+              <div class="pipe-node-d">Cloudflare Worker 경로 라우팅</div>
             </div>
           </div>
         </div>
@@ -884,21 +782,21 @@
       </div>
     </section>
 
-    <!-- SLIDE 8: VERIFICATION & DELIVERY -->
+    <!-- SLIDE 8: VERIFICATION & LIVE ACCESS -->
     <section class="slide">
       <div class="s-head">
         <div>
-          <div class="s-kicker">07 · VERIFICATION &amp; DELIVERY</div>
-          <h2 class="s-title">자동 회귀 검증 결과 및 오프라인 배포 사양</h2>
+          <div class="s-kicker">07 · VERIFICATION &amp; LIVE DEPLOY</div>
+          <h2 class="s-title">자동 검증 결과 및 즉시 접속 경로</h2>
         </div>
-        <span class="s-meta">10 / 10 PASS · ZERO SERVER</span>
+        <span class="s-meta">10 / 10 PASS · CLOUDFLARE LIVE</span>
       </div>
       <div class="s-body">
-        <div class="kpi-band">
+        <div class="grid-4">
           <div class="kpi-box">
             <div class="kpi-val green">20 / 20</div>
-            <div class="kpi-lbl">오버트래블 탐지율</div>
-            <div class="kpi-sub">선반·MCT NC 20종 100%</div>
+            <div class="kpi-lbl">오버트래블 탐지</div>
+            <div class="kpi-sub">선반 · MCT 전 구간 100%</div>
           </div>
           <div class="kpi-box">
             <div class="kpi-val green">10 / 10</div>
@@ -912,47 +810,41 @@
           </div>
           <div class="kpi-box">
             <div class="kpi-val">0건</div>
-            <div class="kpi-lbl">구문 오류 · 서버 의존성</div>
-            <div class="kpi-sub">전 파일 node --check 통과</div>
+            <div class="kpi-lbl">콘솔 · 구문 오류</div>
+            <div class="kpi-sub">서버 없이 브라우저 단독 실행</div>
           </div>
         </div>
 
-        <table class="tbl">
-          <thead>
-            <tr>
-              <th style="width: 220px;">최종 배포 산출물</th>
-              <th style="width: 260px;">경로</th>
-              <th>용도 및 실행 방식</th>
-              <th style="width: 90px;">상태</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>NC 실습실 (본 제품)</strong></td>
-              <td class="mono">dist/index.html (1,508 KB)</td>
-              <td>브라우저 더블클릭 즉시 실행 · SKT160LC / F400 3D 실기 교육</td>
-              <td><span class="pill pill-pass">READY</span></td>
-            </tr>
-            <tr>
-              <td><strong>노드형 시스템 워크플로우</strong></td>
-              <td class="mono">docs/presentation/workflow.html</td>
-              <td>22개 노드 · 35개 의존성 엣지 · 클릭형 입출력 관계 추적 캔버스</td>
-              <td><span class="pill pill-pass">READY</span></td>
-            </tr>
-            <tr>
-              <td><strong>발표용 프레젠테이션</strong></td>
-              <td class="mono">docs/presentation/presentation.html</td>
-              <td>16:9 오프라인 HTML 슬라이드 · 키보드 전환 및 Ctrl+P PDF 출력</td>
-              <td><span class="pill pill-pass">READY</span></td>
-            </tr>
-            <tr>
-              <td><strong>오프라인 실행 런처</strong></td>
-              <td class="mono">start.cmd</td>
-              <td>서버 실행 없이 실습실·워크플로우·발표자료·디자인 가이드 원클릭 오픈</td>
-              <td><span class="pill pill-pass">READY</span></td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="url-grid">
+          <div class="url-card">
+            <div>
+              <div class="url-name">NC 실습실 (본 제품)</div>
+              <div class="url-link">https://pentestmage.com/mfg-learning/</div>
+            </div>
+            <span class="pill-pass">LIVE 200</span>
+          </div>
+          <div class="url-card">
+            <div>
+              <div class="url-name">노드형 시스템 워크플로우</div>
+              <div class="url-link">https://pentestmage.com/mfg-learning/workflow.html</div>
+            </div>
+            <span class="pill-pass">LIVE 200</span>
+          </div>
+          <div class="url-card">
+            <div>
+              <div class="url-name">발표용 프레젠테이션</div>
+              <div class="url-link">https://pentestmage.com/mfg-learning/presentation.html</div>
+            </div>
+            <span class="pill-pass">LIVE 200</span>
+          </div>
+          <div class="url-card">
+            <div>
+              <div class="url-name">실제 가공 시뮬레이터 (참고)</div>
+              <div class="url-link">https://pentestmage.com/app/nc/</div>
+            </div>
+            <span class="pill-pass">LIVE 200</span>
+          </div>
+        </div>
       </div>
       <div class="s-foot">
         <span>NC 실습실 · 제품 및 개발 사례</span>
@@ -968,9 +860,9 @@
   <span class="nav-count" id="nav-count">01 / 08</span>
   <button class="nav-btn" id="btn-next">다음 →</button>
   <span class="nav-sep"></span>
-  <button class="nav-btn" id="btn-print" title="PDF 저장 / 인쇄">PDF 인쇄</button>
-  <a class="nav-btn" href="workflow.html">워크플로우</a>
-  <a class="nav-btn" href="../../dist/index.html">실습실 열기</a>
+  <button class="nav-btn" id="btn-print">PDF 인쇄</button>
+  <a class="nav-btn" href="./workflow.html">워크플로우</a>
+  <a class="nav-btn" href="./index.html">실습실 열기</a>
 </nav>
 
 <script>
@@ -990,17 +882,13 @@ document.getElementById('btn-print').addEventListener('click', () => window.prin
 
 window.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
-    e.preventDefault();
-    show(idx + 1);
+    e.preventDefault(); show(idx + 1);
   } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
-    e.preventDefault();
-    show(idx - 1);
+    e.preventDefault(); show(idx - 1);
   } else if (e.key === 'Home') {
-    e.preventDefault();
-    show(0);
+    e.preventDefault(); show(0);
   } else if (e.key === 'End') {
-    e.preventDefault();
-    show(slides.length - 1);
+    e.preventDefault(); show(slides.length - 1);
   }
 });
 
