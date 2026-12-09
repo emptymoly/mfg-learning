@@ -28,6 +28,7 @@ const state = {
   toast: null,
   toastTimer: null,
   snapCamera: true,
+  railOpen: false,
   flags: {}
 };
 
@@ -35,7 +36,7 @@ const app = document.getElementById('app');
 app.innerHTML = `
   <header class="topbar">
     <div class="brand">
-      <span class="brand-mark"></span>
+      <button type="button" class="ghost rail-toggle" id="btnRail" aria-expanded="false">☰ 커리큘럼</button>
       <div><strong>NC 실습실</strong><small>CNC 선반 · 머시닝센터 실기 교육</small></div>
     </div>
     <div class="machine-switch" id="machineSwitch" role="tablist"></div>
@@ -48,8 +49,8 @@ app.innerHTML = `
     </div>
   </header>
 
-  <div class="workspace">
-    <aside class="rail">
+  <div class="workspace" id="workspaceEl">
+    <aside class="rail" id="railAside" hidden>
       <div class="rail-head" id="railHead">실기 커리큘럼</div>
       <ul class="lesson-list" id="lessonList"></ul>
     </aside>
@@ -311,6 +312,15 @@ function renderUI() {
   document.getElementById('progLabel').textContent = `진도 ${done.size} / ${list.length} (${pct}%)`;
   document.getElementById('progFill').style.width = `${pct}%`;
 
+  // Curriculum rail open/close state
+  const wsEl = document.getElementById('workspaceEl');
+  const railEl = document.getElementById('railAside');
+  const btnRail = document.getElementById('btnRail');
+  wsEl.classList.toggle('rail-open', state.railOpen);
+  railEl.hidden = !state.railOpen;
+  btnRail.setAttribute('aria-expanded', String(state.railOpen));
+  btnRail.textContent = state.railOpen ? '✕ 커리큘럼' : '☰ 커리큘럼';
+
   // Left curriculum rail
   const ul = document.getElementById('lessonList');
   ul.innerHTML = list.map((it, i) => `
@@ -467,6 +477,11 @@ function renderUI() {
   });
 }
 
+document.getElementById('btnRail').onclick = () => {
+  state.railOpen = !state.railOpen;
+  renderUI();
+  window.dispatchEvent(new Event('resize'));
+};
 document.getElementById('btnReset').onclick = () => loadLesson(state.lessonIdx, false);
 document.querySelectorAll('#viewSwitch button').forEach((b) => {
   b.onclick = () => {
